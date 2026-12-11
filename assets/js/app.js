@@ -7,10 +7,18 @@
   const mainNav = document.getElementById("mainNav");
 
   function setTheme(theme) {
+    root.classList.add("theme-instant");
     root.dataset.theme = theme;
     themeToggle.textContent = theme === "dark" ? "☼" : "☾";
     themeToggle.setAttribute("aria-label", theme === "dark" ? "فعال‌کردن پوسته روشن" : "فعال‌کردن پوسته تاریک");
-    try { localStorage.setItem("iphysic-theme", theme); } catch (error) {}
+
+    try {
+      localStorage.setItem("iphysic-theme", theme);
+    } catch (error) {}
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.remove("theme-instant"));
+    });
   }
 
   let savedTheme = "dark";

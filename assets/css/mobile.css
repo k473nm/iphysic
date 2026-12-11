@@ -1,360 +1,450 @@
-/* Mobile-first layout activated by the early device-class detector. */
-html.force-mobile,
-html.force-mobile body {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  overflow-x: hidden !important;
-}
+/* Responsive layout for narrow screens and touch-first devices.
+   This file is loaded after style.css and is the single mobile override layer. */
 
-html.force-mobile *,
-html.force-mobile *::before,
-html.force-mobile *::after {
-  box-sizing: border-box;
-  min-width: 0;
-}
+@media (max-width: 760px), (pointer: coarse) {
+  html,
+  body {
+    width: 100%;
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow-x: clip;
+  }
 
-html.force-mobile body {
-  margin: 0 !important;
-}
+  body {
+    min-width: 0 !important;
+  }
 
-html.force-mobile .header {
-  position: sticky !important;
-  top: 0;
-  z-index: 100;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) 40px 40px !important;
-  align-items: center !important;
-  justify-content: stretch !important;
-  gap: 8px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 64px !important;
-  padding: 8px 14px !important;
-}
+  .header {
+    position: sticky !important;
+    top: 0;
+    z-index: 100;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 40px 40px !important;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0 !important;
+    min-height: 64px;
+    padding: 8px 14px !important;
+  }
 
-html.force-mobile .header > .brand {
-  grid-column: 1;
-  grid-row: 1;
-  display: inline-flex !important;
-  min-width: 0 !important;
-  font-size: 19px !important;
-}
+  .header > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    font-size: 19px;
+  }
 
-html.force-mobile .header > .header-actions {
-  grid-column: 2;
-  grid-row: 1;
-  display: flex !important;
-  justify-self: center;
-  margin: 0 !important;
-}
+  .header > .brand .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
 
-html.force-mobile .header > .menu-toggle {
-  grid-column: 3;
-  grid-row: 1;
-  display: flex !important;
-  justify-self: end;
-  flex-direction: column !important;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  padding: 0;
-}
+  .header > .menu-toggle {
+    display: flex !important;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+  }
 
-html.force-mobile .header > .menu-toggle i {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-}
+  .header > .menu-toggle i {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
 
-html.force-mobile .header .header-cta {
-  display: none !important;
-}
+  .header > .header-actions {
+    display: flex !important;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin: 0 !important;
+  }
 
-html.force-mobile .header > #mainNav {
-  position: absolute !important;
-  top: calc(100% + 5px) !important;
-  right: 12px !important;
-  left: 12px !important;
-  display: none !important;
-  width: auto !important;
-  min-width: 0 !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 0 !important;
-  padding: 8px 14px !important;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--solid);
-  box-shadow: var(--shadow);
-}
+  .header .header-cta {
+    display: none !important;
+  }
 
-html.force-mobile .header > #mainNav.open {
-  display: flex !important;
-}
+  .header > #mainNav {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    right: 12px !important;
+    left: 12px !important;
+    display: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--solid);
+    box-shadow: var(--shadow);
+  }
 
-html.force-mobile .header > #mainNav a {
-  padding: 11px 4px !important;
-}
+  .header > #mainNav.open {
+    display: flex !important;
+  }
 
-html.force-mobile main {
-  display: block;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-}
+  .header > #mainNav a {
+    padding: 11px 4px;
+  }
 
-html.force-mobile .wrap,
-html.force-mobile .hero.wrap,
-html.force-mobile .stats.wrap,
-html.force-mobile .section.wrap,
-html.force-mobile .learning.wrap,
-html.force-mobile .lab-grid,
-html.force-mobile .sim-layout {
-  width: calc(100% - 32px) !important;
-  max-width: 620px !important;
-  min-width: 0 !important;
-  margin-right: auto !important;
-  margin-left: auto !important;
-}
+  main {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
 
-html.force-mobile .hero.wrap {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  align-items: start !important;
-  gap: 12px !important;
-  min-height: 0 !important;
-  padding: 34px 0 24px !important;
-}
-
-html.force-mobile .hero-copy,
-html.force-mobile .hero-copy > *,
-html.force-mobile .hero-visual {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-}
-
-html.force-mobile .hero-copy {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-}
-
-html.force-mobile .hero h1 {
-  max-width: 100% !important;
-  font-size: clamp(30px, 8vw, 44px) !important;
-  overflow-wrap: anywhere;
-}
-
-html.force-mobile .hero-copy > p {
-  max-width: 100% !important;
-  font-size: 12px !important;
-  overflow-wrap: anywhere;
-}
-
-html.force-mobile .hero-visual {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-  position: relative !important;
-  min-height: 250px !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  transform: none !important;
-}
-
-html.force-mobile .orbit-one {
-  width: min(58vw, 230px) !important;
-  height: min(82vw, 290px) !important;
-}
-
-html.force-mobile .orbit-two {
-  width: min(82vw, 290px) !important;
-  height: min(58vw, 210px) !important;
-}
-
-html.force-mobile .orbit-three {
-  width: min(84vw, 300px) !important;
-  height: min(84vw, 300px) !important;
-}
-
-html.force-mobile .atom-core {
-  width: min(42vw, 150px) !important;
-  height: min(42vw, 150px) !important;
-}
-
-html.force-mobile .float-card {
-  min-width: 0 !important;
-  max-width: 48% !important;
-  padding: 7px !important;
-}
-
-html.force-mobile .stats {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 10px !important;
-}
-
-html.force-mobile .stats > i {
-  display: none !important;
-}
-
-html.force-mobile .lab-grid,
-html.force-mobile .sim-layout,
-html.force-mobile .learning {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-}
-
-html.force-mobile .lab-card {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  min-width: 0 !important;
-}
-
-html.force-mobile .lab-art {
-  height: 140px !important;
-  min-height: 140px !important;
-}
-
-html.force-mobile .sim-tabs {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-}
-
-html.force-mobile .sim-tab {
-  display: flex !important;
-  min-width: 0 !important;
-  min-height: 70px !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 5px !important;
-  padding: 7px 3px !important;
-  text-align: center !important;
-}
-
-html.force-mobile .sim-tab > i {
-  flex: 0 0 28px !important;
-  width: 28px !important;
-  height: 28px !important;
-}
-
-html.force-mobile .sim-tab span {
-  min-width: 0 !important;
-  flex: initial !important;
-}
-
-html.force-mobile .sim-tab b {
-  font-size: 8px !important;
-  overflow-wrap: anywhere;
-}
-
-html.force-mobile .sim-tab small,
-html.force-mobile .sim-tab em {
-  display: none !important;
-}
-
-html.force-mobile .sim-panel,
-html.force-mobile .sim-view,
-html.force-mobile .sim-controls {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-}
-
-html.force-mobile .sim-view {
-  overflow: hidden !important;
-}
-
-html.force-mobile .sim-view > div,
-html.force-mobile .sim-view svg {
-  display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  height: auto;
-}
-
-html.force-mobile .results,
-html.force-mobile .results.two {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-
-html.force-mobile .footer-main,
-html.force-mobile .footer-bottom {
-  flex-wrap: wrap !important;
-}
-
-@media (max-width: 480px) {
-  html.force-mobile .wrap,
-  html.force-mobile .hero.wrap,
-  html.force-mobile .stats.wrap,
-  html.force-mobile .section.wrap,
-  html.force-mobile .learning.wrap,
-  html.force-mobile .lab-grid,
-  html.force-mobile .sim-layout {
+  .wrap,
+  .hero.wrap,
+  .stats.wrap,
+  .section.wrap,
+  .learning.wrap,
+  .lab-grid,
+  .sim-layout {
     width: calc(100% - 28px) !important;
+    max-width: 620px !important;
+    min-width: 0 !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
   }
 
-  html.force-mobile .hero-visual {
-    min-height: 235px !important;
+  .hero.wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 12px;
+    min-height: 0 !important;
+    padding: 34px 0 22px !important;
   }
 
-  html.force-mobile .float-card b {
-    font-size: 8px !important;
+  .hero-copy,
+  .hero-copy > *,
+  .hero-visual {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
   }
 
-  html.force-mobile .float-card small {
-    font-size: 7px !important;
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(30px, 8vw, 44px) !important;
+    overflow-wrap: anywhere;
   }
 
-  html.force-mobile .sim-panel {
-    padding: 10px !important;
+  .hero-copy > p {
+    max-width: 100%;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions,
+  .hero-points {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .hero-actions .btn {
+    min-height: 43px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 245px !important;
+    margin: 0 !important;
+    overflow: hidden;
+    transform: none !important;
+  }
+
+  .orbit-one {
+    width: min(58vw, 230px) !important;
+    height: min(82vw, 290px) !important;
+  }
+
+  .orbit-two {
+    width: min(82vw, 290px) !important;
+    height: min(58vw, 210px) !important;
+  }
+
+  .orbit-three {
+    width: min(84vw, 300px) !important;
+    height: min(84vw, 300px) !important;
+  }
+
+  .atom-core {
+    width: min(42vw, 150px) !important;
+    height: min(42vw, 150px) !important;
+  }
+
+  .float-card {
+    min-width: 0 !important;
+    max-width: 47% !important;
+    gap: 6px;
+    padding: 7px !important;
+  }
+
+  .float-card > i {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .float-card b {
+    font-size: 8px;
+  }
+
+  .float-card small {
+    font-size: 7px;
+  }
+
+  .visual-caption {
+    max-width: 90%;
+    font-size: 7px;
+    text-align: center;
+  }
+
+  .stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .stats > i {
+    display: none !important;
+  }
+
+  .stats > div {
+    min-width: 0;
+    gap: 7px;
+  }
+
+  .stats b {
+    font-size: 15px;
+  }
+
+  .stats span {
+    font-size: 9px;
+  }
+
+  .section {
+    padding-block: 58px !important;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .section-head h2,
+  .learning h2 {
+    font-size: clamp(24px, 6vw, 30px) !important;
+  }
+
+  .section-head p {
+    font-size: 10px;
+  }
+
+  .section-count {
+    display: none;
+  }
+
+  .lab-grid,
+  .sim-layout,
+  .learning {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px;
+  }
+
+  .lab-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .lab-art {
+    height: 140px;
+    min-height: 140px;
+  }
+
+  .lab-content {
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .lab-content p {
+    min-height: 0;
+  }
+
+  .sim-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .sim-tab {
+    display: flex;
+    min-width: 0 !important;
+    min-height: 70px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 3px;
+    text-align: center;
+  }
+
+  .sim-tab > i {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .sim-tab span {
+    min-width: 0;
+    flex: initial;
+  }
+
+  .sim-tab b {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .sim-tab small,
+  .sim-tab em {
+    display: none;
+  }
+
+  .sim-panel,
+  .sim-view,
+  .sim-controls {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .sim-panel {
+    padding: 12px !important;
+  }
+
+  .sim-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .sim-title h3 {
+    font-size: 14px;
+  }
+
+  .sim-badge {
+    white-space: normal;
+  }
+
+  .sim-view {
+    min-height: 175px;
+    overflow: hidden !important;
+  }
+
+  .sim-view > div,
+  .sim-view svg {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto;
+  }
+
+  .magnet-stage {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .field-lines {
+    width: min(70vw, 280px);
+  }
+
+  .compass {
+    right: 8%;
+  }
+
+  .results,
+  .results.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .results > div {
+    min-width: 0;
+    padding: 9px;
+  }
+
+  .results strong {
+    font-size: 16px;
+  }
+
+  .learning {
+    gap: 20px;
+  }
+
+  .learning-art {
+    min-height: 260px;
+    overflow: hidden;
+  }
+
+  .learning-art:before {
+    width: 210px;
+    height: 210px;
+  }
+
+  .learning-art:after {
+    width: 260px;
+    height: 170px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-main {
+    padding-block: 20px;
   }
 }
 
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 29px !important;
+  }
 
-/* Final guardrails for compact touch screens. */
-html.force-mobile,
-html.force-mobile body,
-html.force-mobile main,
-html.force-mobile section,
-html.force-mobile header,
-html.force-mobile footer {
-  max-width: 100vw;
-}
+  .hero-visual {
+    min-height: 220px !important;
+  }
 
-html.force-mobile .header {
-  box-sizing: border-box !important;
-}
+  .sim-panel {
+    padding: 9px !important;
+  }
 
-html.force-mobile .hero,
-html.force-mobile .stats,
-html.force-mobile .section,
-html.force-mobile .learning,
-html.force-mobile .sim-section,
-html.force-mobile .footer-main,
-html.force-mobile .footer-bottom {
-  box-sizing: border-box;
-}
-
-html.force-mobile .hero,
-html.force-mobile .stats,
-html.force-mobile .lab-grid,
-html.force-mobile .sim-layout,
-html.force-mobile .learning,
-html.force-mobile .section {
-  min-width: 0 !important;
-}
-
-html.force-mobile .hero-visual *,
-html.force-mobile .lab-art *,
-html.force-mobile .sim-view * {
-  max-width: 100%;
+  .results {
+    gap: 6px;
+  }
 }

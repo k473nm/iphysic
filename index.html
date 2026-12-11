@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071426">
   <meta name="description" content="iPhysic؛ آزمایشگاه تعاملی نور، الکتریسیته و مغناطیس.">
   <title>iPhysic | آزمایشگاه تعاملی فیزیک</title>
@@ -11,8 +11,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+        (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 1100);
+      if (isMobileDevice) document.documentElement.classList.add("force-mobile");
+    })();
+  </script>
   <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <link rel="stylesheet" href="assets/css/mobile.css?v=1">
+  <link rel="stylesheet" href="assets/css/mobile.css?v=2">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>

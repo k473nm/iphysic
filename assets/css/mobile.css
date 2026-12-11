@@ -318,3 +318,43 @@ html.force-mobile .footer-bottom {
     padding: 10px !important;
   }
 }
+
+
+/* Final guardrails for compact touch screens. */
+html.force-mobile,
+html.force-mobile body,
+html.force-mobile main,
+html.force-mobile section,
+html.force-mobile header,
+html.force-mobile footer {
+  max-width: 100vw;
+}
+
+html.force-mobile .header {
+  box-sizing: border-box !important;
+}
+
+html.force-mobile .hero,
+html.force-mobile .stats,
+html.force-mobile .section,
+html.force-mobile .learning,
+html.force-mobile .sim-section,
+html.force-mobile .footer-main,
+html.force-mobile .footer-bottom {
+  box-sizing: border-box;
+}
+
+html.force-mobile .hero,
+html.force-mobile .stats,
+html.force-mobile .lab-grid,
+html.force-mobile .sim-layout,
+html.force-mobile .learning,
+html.force-mobile .section {
+  min-width: 0 !important;
+}
+
+html.force-mobile .hero-visual *,
+html.force-mobile .lab-art *,
+html.force-mobile .sim-view * {
+  max-width: 100%;
+}

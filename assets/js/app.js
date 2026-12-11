@@ -115,7 +115,4 @@
     document.querySelector(".compass i").style.transform = flipped ? "rotate(145deg)" : "rotate(35deg)";
   });
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-  }
 })();

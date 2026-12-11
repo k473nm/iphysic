@@ -1,12 +1,12 @@
-const CACHE_NAME = "iphysic-shell-v10";
-const APP_SHELL = ["./", "./index.html", "./assets/css/style.css?v=8", "./assets/css/mobile.css?v=2", "./assets/js/app.js?v=3", "./assets/js/pwa-update.js?v=1", "./assets/images/atom.svg", "./manifest.webmanifest"];
+const CACHE_NAME = "iphysic-shell-v11";
+const APP_SHELL = ["./", "./index.html", "./assets/css/style.css?v=8", "./assets/css/mobile.css?v=3", "./assets/js/app.js?v=3", "./assets/js/pwa-update.js?v=1", "./assets/images/atom.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL))
       // One-time migration: the previous app had no update UI to activate this release.
-      .then(() => CACHE_NAME === "iphysic-shell-v4" ? self.skipWaiting() : undefined)
+      .then(() => self.skipWaiting())
   );
 });
 self.addEventListener("activate", (event) => {

@@ -120,6 +120,10 @@ body {
 
 /* Narrow tablet and large phones: use a compact dropdown navigation. */
 @media (max-width: 760px) {
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .menu-toggle {
     display: flex;
     flex-direction: column;

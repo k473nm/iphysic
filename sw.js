@@ -1,5 +1,5 @@
-const CACHE_NAME = "iphysic-shell-v8";
-const APP_SHELL = ["./", "./index.html", "./assets/css/style.css?v=8", "./assets/js/app.js?v=3", "./assets/js/pwa-update.js?v=1", "./assets/images/atom.svg", "./manifest.webmanifest"];
+const CACHE_NAME = "iphysic-shell-v9";
+const APP_SHELL = ["./", "./index.html", "./assets/css/style.css?v=8", "./assets/css/mobile.css?v=1", "./assets/js/app.js?v=3", "./assets/js/pwa-update.js?v=1", "./assets/images/atom.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

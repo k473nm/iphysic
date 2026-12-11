@@ -14,13 +14,19 @@
   <script>
     (function () {
       var ua = navigator.userAgent || "";
-      var isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
-        (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 1100);
-      if (isMobileDevice) document.documentElement.classList.add("force-mobile");
+      var touchDevice =
+        navigator.maxTouchPoints > 0 ||
+        ("ontouchstart" in window) ||
+        (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+      var mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      var compactViewport = Math.min(window.innerWidth || 9999, screen.width || 9999) < 1100;
+
+      if (mobileUA || (touchDevice && compactViewport)) {
+        document.documentElement.classList.add("force-mobile");
+      }
     })();
-  </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
-  <link rel="stylesheet" href="assets/css/mobile.css?v=2">
+  </script>  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/mobile.css?v=3">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>

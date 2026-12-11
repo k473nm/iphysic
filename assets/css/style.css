@@ -314,3 +314,672 @@ body {
   .hero-visual { margin-inline: -16px; transform: scale(.82); }
   .results, .results.two { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* =========================================================
+   Responsive system v2
+   Final overrides for desktop, tablet and narrow screens.
+   ========================================================= */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body,
+main,
+section,
+header,
+footer,
+.wrap,
+.sim-layout,
+.sim-panel,
+.sim-view,
+.lab-grid,
+.lab-card,
+.lab-content {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+.header {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero > *,
+.learning > *,
+.section-head > *,
+.sim-title > * {
+  min-width: 0;
+}
+
+.hero-copy,
+.hero-copy > p,
+.section-head > div,
+.learning > div:first-child {
+  overflow-wrap: anywhere;
+}
+
+.sim-view > div,
+.sim-view svg {
+  width: 100%;
+  max-width: 100%;
+}
+
+.magnet-stage,
+.field-lines {
+  max-width: 100%;
+}
+
+.lab-card,
+.lab-art,
+.lab-content {
+  min-width: 0;
+}
+
+.lab-content h3,
+.lab-content p,
+.lab-content label {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .wrap {
+    width: calc(100% - 48px);
+  }
+
+  .header {
+    gap: 14px;
+    padding-inline: 24px;
+  }
+
+  .header nav,
+  nav#mainNav {
+    position: absolute;
+    z-index: 100;
+    top: calc(100% + 6px);
+    right: 16px;
+    left: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--solid);
+    box-shadow: var(--shadow);
+  }
+
+  .header nav.open,
+  nav#mainNav.open {
+    display: flex;
+  }
+
+  nav#mainNav a {
+    padding: 12px;
+  }
+
+  nav#mainNav a.active::after {
+    top: 10px;
+    right: 0;
+    bottom: 10px;
+    left: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    order: -1;
+  }
+
+  .menu-toggle i {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  .header-actions {
+    margin-inline-start: auto;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    min-height: auto;
+    padding-block: 48px 28px;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+
+  .hero-visual {
+    width: min(100%, 520px);
+    min-height: 340px;
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .learning {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    width: calc(100% - 32px);
+    max-width: 620px;
+  }
+
+  .header {
+    position: sticky;
+    min-height: 66px;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .header-actions {
+    margin-inline-start: auto;
+  }
+
+  .hero {
+    padding-block: 38px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 8vw, 48px);
+    letter-spacing: -.8px;
+  }
+
+  .hero-copy > p {
+    font-size: 12px;
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    padding-inline: 13px;
+    font-size: 10px;
+  }
+
+  .hero-points {
+    gap: 10px 14px;
+    margin-top: 22px;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+    margin-inline: 0;
+    transform: none;
+  }
+
+  .orbit-one {
+    width: 210px;
+    height: 290px;
+  }
+
+  .orbit-two {
+    width: 290px;
+    height: 200px;
+  }
+
+  .orbit-three {
+    width: 310px;
+    height: 310px;
+  }
+
+  .float-card {
+    min-width: 145px;
+    padding: 9px 10px;
+  }
+
+  .card-light {
+    top: 12px;
+    right: 0;
+  }
+
+  .card-electric {
+    right: 0;
+    bottom: 38px;
+  }
+
+  .card-magnet {
+    bottom: 4px;
+    left: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .stats > i {
+    display: none;
+  }
+
+  .stats > div {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-head {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-head h2,
+  .learning h2 {
+    font-size: clamp(24px, 6vw, 30px);
+  }
+
+  .section-head p {
+    font-size: 10px;
+  }
+
+  .section-count {
+    display: none;
+  }
+
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .lab-card {
+    display: grid;
+    grid-template-columns: minmax(110px, .38fr) minmax(0, 1fr);
+  }
+
+  .lab-art {
+    height: 100%;
+    min-height: 220px;
+  }
+
+  .lab-content {
+    padding: 17px 14px;
+  }
+
+  .lab-content h3 {
+    font-size: 13px;
+  }
+
+  .lab-content p {
+    min-height: 0;
+    font-size: 9px;
+  }
+
+  .chips {
+    gap: 5px;
+  }
+
+  .chips span {
+    padding: 3px 6px;
+    font-size: 8px;
+  }
+
+  .lab-content > a {
+    margin-top: 12px;
+    padding-top: 9px;
+  }
+
+  .sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sim-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .sim-tab {
+    display: flex;
+    min-width: 0;
+    min-height: 76px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+
+  .sim-tab > i {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+
+  .sim-tab span {
+    min-width: 0;
+    flex: initial;
+  }
+
+  .sim-tab b {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .sim-tab small,
+  .sim-tab em {
+    display: none;
+  }
+
+  .sim-panel {
+    padding: 14px;
+  }
+
+  .sim-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .sim-title h3 {
+    font-size: 14px;
+  }
+
+  .sim-badge {
+    white-space: normal;
+  }
+
+  .sim-view {
+    min-height: 170px;
+    padding: 8px;
+  }
+
+  .sim-view svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .magnet-stage {
+    min-height: 190px;
+  }
+
+  .field-lines {
+    width: min(70vw, 280px);
+  }
+
+  .results,
+  .results.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .results > div {
+    min-width: 0;
+    padding: 9px;
+  }
+
+  .results > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .results strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+
+  .learning {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .learning-art {
+    min-height: 250px;
+  }
+
+  .learning-art:after {
+    max-width: 85vw;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    width: calc(100% - 28px);
+  }
+
+  .header {
+    padding-inline: 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 8.5vw, 42px);
+  }
+
+  .hero-visual {
+    min-height: 255px;
+  }
+
+  .orbit-one {
+    width: 180px;
+    height: 250px;
+  }
+
+  .orbit-two {
+    width: 250px;
+    height: 175px;
+  }
+
+  .orbit-three {
+    width: 270px;
+    height: 270px;
+  }
+
+  .atom-core {
+    width: 135px;
+    height: 135px;
+  }
+
+  .atom-core b {
+    font-size: 64px;
+  }
+
+  .float-card {
+    min-width: 128px;
+    gap: 7px;
+    padding: 7px 8px;
+  }
+
+  .float-card > i {
+    width: 29px;
+    height: 29px;
+    font-size: 18px;
+  }
+
+  .float-card b {
+    font-size: 9px;
+  }
+
+  .float-card small {
+    font-size: 8px;
+  }
+
+  .lab-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-art {
+    height: 140px;
+    min-height: 140px;
+  }
+
+  .lab-content {
+    padding: 16px;
+  }
+
+  .sim-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sim-tab {
+    min-height: 72px;
+  }
+
+  .sim-view {
+    min-height: 145px;
+    padding: 4px;
+  }
+
+  .sim-view svg {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .range-control > span {
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .results,
+  .results.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .results > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .learning-art {
+    min-height: 225px;
+  }
+
+  .learning-art:before {
+    width: 190px;
+    height: 190px;
+  }
+
+  .learning-art:after {
+    width: 240px;
+    height: 155px;
+  }
+
+  .learning-orb {
+    width: 120px;
+    height: 120px;
+  }
+
+  .learning-orb b {
+    font-size: 68px;
+  }
+
+  .footer-main {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 21px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-points {
+    font-size: 8px;
+  }
+
+  .stats {
+    padding: 12px;
+  }
+
+  .sim-tabs {
+    gap: 5px;
+  }
+
+  .sim-tab {
+    padding-inline: 2px;
+  }
+
+  .sim-tab b {
+    font-size: 7px;
+  }
+
+  .sim-panel {
+    padding: 10px;
+  }
+
+  .results,
+  .results.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .results > div:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}

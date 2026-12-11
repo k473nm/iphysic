@@ -1,0 +1,13 @@
+{
+  "name": "iPhysic | آزمایشگاه تعاملی فیزیک",
+  "short_name": "iPhysic",
+  "description": "آزمایشگاه تعاملی نور، الکتریسیته و مغناطیس",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [{"src":"assets/images/atom.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

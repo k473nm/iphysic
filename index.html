@@ -7,7 +7,7 @@
 <meta name="description" content="آزمایشگاه تعاملی علوم؛ مدار الکتریکی، مغناطیس و نور">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./app.css?v=4">
+<link rel="stylesheet" href="./app.css?v=5">
 <title>iPhysic | آزمایشگاه تعاملی علوم</title>
 </head>
 <body>
@@ -55,10 +55,10 @@
   <button class="reset-btn" id="resetCircuit">بازنشانی محیط کار</button>
  </aside>
  <div class="sim-panel circuit-editor">
-  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">قطعات را بکش؛ برای سیم‌کشی، ابزار اتصال را انتخاب کن.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
+  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">برای اتصال آسان، ابزار سیم را بزن و سپس دو قطعه را لمس کن.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
   <div class="editor-toolbar"><button id="runCircuit" class="run-btn">▶ اجرای شبیه‌سازی</button><button id="clearWires" class="mini-tool">پاک‌کردن سیم‌ها</button><span class="zoom-label">نمای آموزشی · مدار DC</span></div>
   <div class="circuit-stage editor-stage"><svg id="circuitSvg" viewBox="0 0 760 460" role="application" aria-label="میز تعاملی ساخت مدار"><defs><pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#6a91aa" opacity=".22"/></pattern><filter id="lampGlow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="760" height="460" fill="url(#gridDots)"/><g id="circuitWires"></g><g id="currentArrows"></g><g id="circuitParts"></g><g id="wirePreview"></g></svg></div>
-  <div class="editor-hint" id="connectionHint">راهنما: برای ساخت اتصال، دو ترمینال را به‌ترتیب لمس کن. سیم فقط وقتی به ترمینال وصل شود، اتصال الکتریکی ایجاد می‌کند.</div>
+  <div class="editor-hint" id="connectionHint">اتصال آسان: ابزار «اتصال سیم» را انتخاب کن، قطعهٔ اول و سپس قطعهٔ دوم را لمس کن. برای اتصال دقیق‌تر، ترمینال‌ها را هم می‌توانی انتخاب کنی.</div>
   <div class="readings">
    <div class="reading"><span>شدت جریان مدار</span><strong id="ampReading">— <small>A</small></strong></div>
    <div class="reading"><span>ولتاژ منبع</span><strong id="voltReading">۶٫۰۰ <small>V</small></strong></div>
@@ -72,24 +72,11 @@
 </section>
 
 <section class="lab-section page-wrap" id="magnetism">
-<div class="section-head"><div><span class="eyebrow">02 / MAGNETISM</span><h2>کارگاه مغناطیس</h2><p>قطب‌ها، میدان مغناطیسی و آزمایش‌هایی که درک ما از مغناطیس را تغییر دادند.</p></div><span class="section-symbol">N·S</span></div>
-<div class="magnet-layout">
- <div class="control-panel">
-  <h3>ساختار آهن‌ربا</h3><p class="muted">قطب‌ها را جابه‌جا کن و جهت میدان را ببین.</p>
-  <div class="pole-card"><span class="north">N</span><span class="pole-body">آهن‌ربای میله‌ای</span><span class="south">S</span></div>
-  <label class="switch-row"><span>معکوس‌کردن قطب‌ها</span><input type="checkbox" id="flipPoles"></label>
-  <label class="switch-row"><span>نمایش خطوط میدان</span><input type="checkbox" id="fieldLines" checked></label>
-  <label class="field-label" for="magStrength">قدرت آهن‌ربا <output id="magStrengthOut">۵۰٪</output></label><input id="magStrength" type="range" min="10" max="100" value="50">
-  <div class="compass-box"><span class="compass">✥</span><div><b>قطب‌نما</b><p class="muted">سوزن قطب‌نما در راستای میدان قرار می‌گیرد.</p></div></div>
- </div>
- <div class="sim-panel">
-  <div class="sim-title"><div><h3>میدان مغناطیسی</h3><p class="muted">خطوط میدان بیرون آهن‌ربا از N به S هستند.</p></div></div>
-  <div class="magnet-stage" id="magnetStage"><svg viewBox="0 0 620 300" role="img" aria-label="خطوط میدان آهن‌ربای میله‌ای"><defs><marker id="fieldArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#49d9ef"/></marker></defs><g id="fieldPaths"></g><rect x="190" y="126" width="120" height="48" rx="8" fill="#ef6578"/><rect x="310" y="126" width="120" height="48" rx="8" fill="#4a8fe9"/><text id="northText" x="250" y="157" text-anchor="middle" fill="white" font-size="22" font-weight="bold">N</text><text id="southText" x="370" y="157" text-anchor="middle" fill="white" font-size="22" font-weight="bold">S</text></svg></div>
-  <div class="experiment-tabs" role="tablist"><button class="tab active" data-exp="oersted">آزمایش اورستد</button><button class="tab" data-exp="faraday">آزمایش فارادی</button><button class="tab" data-exp="electromagnet">آهن‌ربای الکتریکی</button><button class="tab" data-exp="compass">قطب‌نما</button></div>
-  <div class="experiment-content" id="experimentContent"><h3>آزمایش اورستد</h3><p>هانس کریستین اورستد مشاهده کرد که عبور جریان الکتریکی از سیم می‌تواند عقربهٔ قطب‌نما را منحرف کند. این مشاهده ارتباط میان الکتریسیته و مغناطیس را آشکار کرد.</p><div class="experiment-visual">سیم حامل جریان <span>↝</span> قطب‌نمای منحرف‌شده</div></div>
- </div>
-</div>
-</section>
+<div class="section-head"><div><span class="eyebrow">02 / MAGNETISM STUDIO</span><h2>استودیوی تعاملی مغناطیس</h2><p>آهن‌ربا را جابه‌جا کن، قطب‌نما را حرکت بده و آزمایش‌های مشهور را خودت انجام بده.</p></div><span class="section-symbol">N·S</span></div>
+<div class="magnet-workbench"><aside class="control-panel magnet-controls"><h3>کنترل آزمایش</h3><p class="muted">آزمایش را انتخاب کن و پارامترها را تغییر بده.</p><div class="experiment-tabs magnet-tabs" role="tablist"><button class="tab active" data-exp="field">میدان آهن‌ربا</button><button class="tab" data-exp="oersted">اورستد</button><button class="tab" data-exp="faraday">فارادی</button><button class="tab" data-exp="electromagnet">آهن‌ربای الکتریکی</button></div><div class="control-divider"></div><div id="magnetControls"></div><div class="control-divider"></div><div class="magnet-facts"><b>یادآوری علمی</b><p id="magnetFact">خطوط میدان در بیرون آهن‌ربا از قطب شمال به قطب جنوب رسم می‌شوند.</p></div><button class="reset-btn" id="resetMagnet">بازنشانی آزمایش</button></aside>
+<div class="sim-panel magnet-simulator"><div class="sim-title"><div><h3 id="magnetTitle">میدان آهن‌ربای میله‌ای</h3><p class="muted" id="magnetSubtitle">قطب‌نما را روی صفحه جابه‌جا کن.</p></div><span class="live-pill"><i></i> آزمایش زنده</span></div>
+<div class="magnet-stage" id="magnetStage"><svg id="magnetSvg" viewBox="0 0 720 410" role="application" aria-label="آزمایش تعاملی میدان مغناطیسی"><defs><pattern id="magGrid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#6a91aa" opacity=".2"/></pattern><marker id="fieldArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#49d9ef"/></marker></defs><rect width="720" height="410" fill="url(#magGrid)"/><g id="fieldPaths"></g><g id="magnetObject"><rect id="magNorth" x="250" y="175" width="110" height="54" rx="8" fill="#ef6578"/><rect id="magSouth" x="360" y="175" width="110" height="54" rx="8" fill="#4a8fe9"/><text id="northText" x="305" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">N</text><text id="southText" x="415" y="210" text-anchor="middle" fill="white" font-size="24" font-weight="bold">S</text></g><g id="compassNeedle" transform="translate(530 120)"><circle r="27" fill="#102943" stroke="#7edcf0" stroke-width="2"/><path d="M0 -20 L-7 4 L0 0 L7 4Z" fill="#f16a7b"/><path d="M0 20 L-7 -4 L0 0 L7 -4Z" fill="#d5e8f4"/><circle r="3" fill="#f6d36e"/></g><g id="experimentOverlay"></g></svg></div>
+<div class="magnet-readouts" id="magnetReadouts"><div class="reading"><span>شدت نسبی میدان</span><strong id="fieldValue">۵۰٪</strong></div><div class="reading"><span>جهت قطب‌نما</span><strong id="compassValue">۰°</strong></div></div><div class="explain-box" id="magnetExplanation">قطب‌نما را با انگشت روی صفحه حرکت بده؛ سوزن در راستای میدان قرار می‌گیرد.</div><div class="experiment-content" id="experimentContent"></div></div></div></section>
 
 <section class="lab-section page-wrap" id="optics">
 <div class="section-head"><div><span class="eyebrow">03 / LIGHT & OPTICS</span><h2>کارگاه نور و اپتیک</h2><p>مسیر پرتوهای نور را تغییر بده و پدیده‌های نوری را بررسی کن.</p></div><span class="section-symbol">◉</span></div>
@@ -106,5 +93,5 @@
 </section>
 <footer class="footer page-wrap"><div class="brand"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></div><p>یاد بگیر، آزمایش کن، بفهم.</p><span>آزمایشگاه تعاملی علوم · نسخهٔ بازطراحی‌شده</span></footer>
 </main>
-<script src="./app.js?v=4" defer></script>
+<script src="./app.js?v=5" defer></script>
 </body></html>

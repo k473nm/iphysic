@@ -3,7 +3,7 @@ const state={parts:[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:2
 const labels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:"V",ohmmeter:"Ω"};
 // Interactive circuit construction kit: explicit terminals, wires and DC network solving.
-const circuitState={parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,running:false};
+const circuitState={parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,pendingPart:null,running:false};
 const circuitLabels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const circuitSvg=$("#circuitSvg");
 const terminalPositions=p=>{const a=p.rotation%180===0?[[-34,0],[34,0]]:[[0,-34],[0,34]];return a.map(([x,y])=>({x:p.x+x,y:p.y+y,key:p.id+":"+(x<0||y<0?0:1)}));};
@@ -20,7 +20,7 @@ function drawCircuit(){
   else if(p.type==="lamp"){svgElement("circle",{r:23,class:"lamp-glass"},symbol);svgElement("path",{d:"M-13 -13 L13 13 M13 -13 L-13 13",class:"lamp-filament"},symbol);svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent="لامپ"}
   else if(p.type==="resistor"){svgElement("rect",{x:-26,y:-13,width:52,height:26,rx:4,class:"resistor-body"},symbol);svgElement("text",{x:0,y:5,"text-anchor":"middle",class:"resistor-mark"},symbol).textContent="R";svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent=(p.resistance||circuitState.resistance)+" Ω"}
   else{svgElement("circle",{r:22,class:"meter-body"},symbol);svgElement("text",{x:0,y:7,"text-anchor":"middle",class:"meter-mark"},symbol).textContent=p.type==="ammeter"?"A":p.type==="voltmeter"?"V":"Ω";svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent=circuitLabels[p.type]}
-  terminalPositions(p).forEach(t=>{const localX=t.x-p.x,localY=t.y-p.y;const c=svgElement("circle",{cx:localX,cy:localY,r:7,class:"terminal "+(circuitState.pendingTerminal===t.key?"terminal-pending":""),"data-terminal":t.key},group);c.setAttribute("aria-label","ترمینال اتصال")});
+  terminalPositions(p).forEach(t=>{const localX=t.x-p.x,localY=t.y-p.y;const hit=svgElement("circle",{cx:localX,cy:localY,r:17,class:"terminal-hit","data-terminal":t.key},group);hit.setAttribute("aria-label","ناحیهٔ بزرگ اتصال سیم");svgElement("circle",{cx:localX,cy:localY,r:7,class:"terminal "+(circuitState.pendingTerminal===t.key?"terminal-pending":"")},group)});
  });
  $("#partCount").textContent=circuitState.parts.length+" قطعه · "+circuitState.wires.length+" سیم";
  $("#partsList").innerHTML=circuitState.parts.map(p=>'<span class="part-chip">'+circuitLabels[p.type]+' <button data-select="'+p.id+'">انتخاب</button><button data-remove="'+p.id+'" aria-label="حذف">×</button></span>').join("");
@@ -47,34 +47,72 @@ function solveCircuit(){
  circuitState.lampOn=circuitState.parts.some(p=>p.type==="lamp"&&(p.current||0)>.005);$("#simulationStatus").textContent="مدار در حال کار";setReadings({current:totalCurrent,voltage:circuitState.voltage,resistance:circuitState.voltage/totalCurrent,power:totalPower});drawCircuit();
 }
 function setReadings(v){$("#ampReading").innerHTML=(v?v.current.toFixed(3):"—")+' <small>A</small>';$("#voltReading").innerHTML=(v?v.voltage.toFixed(2):circuitState.voltage.toFixed(2))+' <small>V</small>';$("#ohmReading").innerHTML=(v?v.resistance.toFixed(2):"—")+' <small>Ω</small>';$("#powerReading").innerHTML=(v?v.power.toFixed(2):"—")+' <small>W</small>';$("#circuitExplain").textContent=v?"مدار بسته است. جریان با توجه به اختلاف پتانسیل و مقاومت معادل محاسبه شده است. لامپ‌های متصل، متناسب با جریان روشن می‌شوند.":"برای عبور جریان، باید مسیر بسته‌ای از قطب مثبت باتری، مصرف‌کننده و قطب منفی بسازی."}
-function setTool(tool){circuitState.tool=tool;["selectTool","wireTool","deleteTool"].forEach(id=>$("#"+id).classList.toggle("active",id===({select:"selectTool",wire:"wireTool",delete:"deleteTool"}[tool])));$("#editorHint").textContent=tool==="wire"?"اکنون دو ترمینال را به‌ترتیب انتخاب کن.":tool==="delete"?"برای حذف، روی قطعه یا سیم بزن.":"قطعات را با لمس نگه‌دار و جابه‌جا کن."}
+function setTool(tool){circuitState.tool=tool;circuitState.pendingPart=null;["selectTool","wireTool","deleteTool"].forEach(id=>$("#"+id).classList.toggle("active",id===({select:"selectTool",wire:"wireTool",delete:"deleteTool"}[tool])));$("#editorHint").textContent=tool==="wire"?"اکنون دو ترمینال را به‌ترتیب انتخاب کن.":tool==="delete"?"برای حذف، روی قطعه یا سیم بزن.":"قطعات را با لمس نگه‌دار و جابه‌جا کن."}
 $$("[data-add]").forEach(b=>b.addEventListener("click",()=>{const type=b.dataset.add;const p={id:circuitState.nextId++,type,x:210+(circuitState.parts.length%3)*115,y:115+(Math.floor(circuitState.parts.length/3)%3)*100,rotation:0};circuitState.parts.push(p);circuitState.selected=p.id;drawCircuit();solveCircuit()}));
 $("#selectTool").addEventListener("click",()=>setTool("select"));$("#wireTool").addEventListener("click",()=>setTool("wire"));$("#deleteTool").addEventListener("click",()=>setTool("delete"));
 $("#rotatePart").addEventListener("click",()=>{const p=circuitState.parts.find(x=>x.id===circuitState.selected);if(p){p.rotation=(p.rotation+90)%180;drawCircuit();solveCircuit()}});
-$("#clearWires").addEventListener("click",()=>{circuitState.wires=[];circuitState.pendingTerminal=null;drawCircuit();solveCircuit()});
+$("#clearWires").addEventListener("click",()=>{circuitState.wires=[];circuitState.pendingTerminal=null;circuitState.pendingPart=null;drawCircuit();solveCircuit()});
 $("#runCircuit").addEventListener("click",()=>{circuitState.running=!circuitState.running;$("#runCircuit").textContent=circuitState.running?"Ⅱ توقف شبیه‌سازی":"▶ اجرای شبیه‌سازی";solveCircuit()});
 $("#partsList").addEventListener("click",e=>{const rm=e.target.closest("[data-remove]"),sel=e.target.closest("[data-select]");if(rm){const id=Number(rm.dataset.remove);circuitState.parts=circuitState.parts.filter(p=>p.id!==id);circuitState.wires=circuitState.wires.filter(w=>!w.a.startsWith(id+":")&&!w.b.startsWith(id+":"));if(circuitState.selected===id)circuitState.selected=null;drawCircuit();solveCircuit()}if(sel){circuitState.selected=Number(sel.dataset.select);drawCircuit()}});
 let drag=null;
 function pointOnSvg(e){const p=circuitSvg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(circuitSvg.getScreenCTM().inverse())}
+function autoConnectParts(firstId,secondId){
+ const first=circuitState.parts.find(p=>p.id===firstId),second=circuitState.parts.find(p=>p.id===secondId);if(!first||!second||first===second)return;
+ const used=new Set(circuitState.wires.flatMap(w=>[w.a,w.b])),aa=terminalPositions(first).filter(t=>!used.has(t.key)),bb=terminalPositions(second).filter(t=>!used.has(t.key));
+ if(!aa.length||!bb.length){$("#connectionHint").textContent="ترمینال آزادی باقی نمانده؛ سیم یا قطعه‌ای را حذف کن.";return}
+ let best=null;aa.forEach(x=>bb.forEach(y=>{const d=Math.hypot(x.x-y.x,x.y-y.y);if(!best||d<best.d)best={a:x,b:y,d}}));
+ circuitState.wires.push({a:best.a.key,b:best.b.key});circuitState.pendingPart=null;$("#connectionHint").textContent="سیم وصل شد. برای بستن مدار، بار دیگر دو قطعه را انتخاب کن تا ترمینال‌های آزادشان وصل شوند.";drawCircuit();solveCircuit();
+}
 circuitSvg.addEventListener("pointerdown",e=>{const wirePath=e.target.closest("[data-wire]");if(wirePath&&circuitState.tool==="delete"){circuitState.wires.splice(Number(wirePath.dataset.wire),1);drawCircuit();solveCircuit();return}const term=e.target.closest("[data-terminal]");if(term){const key=term.dataset.terminal;if(circuitState.tool==="wire"){if(!circuitState.pendingTerminal){circuitState.pendingTerminal=key;$("#connectionHint").textContent="ترمینال اول انتخاب شد؛ حالا ترمینال مقصد را انتخاب کن."}else if(circuitState.pendingTerminal!==key){circuitState.wires.push({a:circuitState.pendingTerminal,b:key});circuitState.pendingTerminal=null;$("#connectionHint").textContent="اتصال ثبت شد. برای اتصال بعدی دو ترمینال دیگر را انتخاب کن."}drawCircuit();solveCircuit();e.preventDefault();return} }
- const partGroup=e.target.closest(".draggable-part");if(!partGroup)return;const id=Number(partGroup.dataset.partId);if(circuitState.tool==="delete"){circuitState.parts=circuitState.parts.filter(p=>p.id!==id);circuitState.wires=circuitState.wires.filter(w=>!w.a.startsWith(id+":")&&!w.b.startsWith(id+":"));drawCircuit();solveCircuit();return}if(circuitState.tool!=="select")return;circuitState.selected=id;const part=circuitState.parts.find(p=>p.id===id),pt=pointOnSvg(e);drag={part,dx:pt.x-part.x,dy:pt.y-part.y};circuitSvg.setPointerCapture(e.pointerId);drawCircuit();e.preventDefault()});
+ const partGroup=e.target.closest(".draggable-part");if(!partGroup)return;const id=Number(partGroup.dataset.partId);if(circuitState.tool==="wire"){if(circuitState.pendingPart===null){circuitState.pendingPart=id;$("#connectionHint").textContent="قطعهٔ اول انتخاب شد؛ حالا قطعهٔ دوم را لمس کن."}else autoConnectParts(circuitState.pendingPart,id);return}if(circuitState.tool==="delete"){circuitState.parts=circuitState.parts.filter(p=>p.id!==id);circuitState.wires=circuitState.wires.filter(w=>!w.a.startsWith(id+":")&&!w.b.startsWith(id+":"));drawCircuit();solveCircuit();return}if(circuitState.tool!=="select")return;circuitState.selected=id;const part=circuitState.parts.find(p=>p.id===id),pt=pointOnSvg(e);drag={part,dx:pt.x-part.x,dy:pt.y-part.y};circuitSvg.setPointerCapture(e.pointerId);drawCircuit();e.preventDefault()});
 circuitSvg.addEventListener("pointermove",e=>{if(!drag)return;const pt=pointOnSvg(e);drag.part.x=Math.max(50,Math.min(710,pt.x-drag.dx));drag.part.y=Math.max(55,Math.min(405,pt.y-drag.dy));drawCircuit()});
 function endDrag(){if(drag){drag=null;solveCircuit()}}circuitSvg.addEventListener("pointerup",endDrag);circuitSvg.addEventListener("pointercancel",endDrag);
 [["voltage","voltage"],["resistance","resistance"],["wireLength","wireResistance"]].forEach(([id,key])=>$("#"+id).addEventListener("input",e=>{circuitState[key]=key==="wireResistance"?Number(e.target.value)/10:Number(e.target.value);if(key==="resistance"){const p=circuitState.parts.find(x=>x.id===circuitState.selected&&x.type==="resistor");if(p)p.resistance=circuitState.resistance}drawCircuit();solveCircuit()}));
 ["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",()=>{drawCircuit()}));
 $("#resetCircuit").addEventListener("click",()=>{Object.assign(circuitState,{parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,running:false});$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#runCircuit").textContent="▶ اجرای شبیه‌سازی";setTool("select");drawCircuit();solveCircuit()});
 drawCircuit();setReadings(null);
-function magnet(){
- const flip=$("#flipPoles").checked,show=$("#fieldLines").checked,group=$("#fieldPaths");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";const poleRects=$("#magnetStage").querySelectorAll("rect");poleRects[0].setAttribute("fill",flip?"#477fd5":"#ef6578");poleRects[1].setAttribute("fill",flip?"#ef6578":"#477fd5");$("#magStrengthOut").textContent=state.strength+"٪";
- group.innerHTML="";if(show){for(let i=0;i<5;i++){const y=55+i*48,offset=i*12;group.insertAdjacentHTML("beforeend",'<path class="field-path" d="M'+(190-offset)+' '+y+' C '+(100-offset)+' '+(y-80)+' 520 '+(y-80)+' '+(430+offset)+' '+y+'"/><path class="field-path" d="M'+(430+offset)+' '+y+' C 520 '+(y+80)+' '+(100-offset)+' '+(y+80)+' '+(190-offset)+' '+y+'"/>')}}}
-$("#flipPoles").addEventListener("change",magnet);$("#fieldLines").addEventListener("change",magnet);$("#magStrength").addEventListener("input",e=>{state.strength=Number(e.target.value);magnet()});
-const expData={
-oersted:["آزمایش اورستد","هانس کریستین اورستد مشاهده کرد که عبور جریان الکتریکی از سیم می‌تواند عقربهٔ قطب‌نما را منحرف کند. این مشاهده ارتباط میان الکتریسیته و مغناطیس را آشکار کرد.","سیم حامل جریان　↝　قطب‌نمای منحرف‌شده"],
-faraday:["آزمایش فارادی","مایکل فارادی نشان داد تغییر میدان مغناطیسی در نزدیکی یک سیم‌پیچ می‌تواند جریان القایی ایجاد کند. حرکت نسبی آهن‌ربا و سیم‌پیچ در این پدیده اهمیت دارد.","حرکت آهن‌ربا　↔　سیم‌پیچ　⚡"],
-electromagnet:["آهن‌ربای الکتریکی","با عبور جریان از سیم‌پیچ، میدان مغناطیسی ایجاد می‌شود. قرار دادن هستهٔ آهنی درون سیم‌پیچ می‌تواند میدان را تقویت کند. با قطع جریان، اثر آهن‌رباییِ سیم‌پیچ بسیار کاهش می‌یابد.","باتری　→　سیم‌پیچ　→　میدان مغناطیسی"],
-compass:["قطب‌نما","عقربهٔ مغناطیسی قطب‌نما در راستای میدان مغناطیسی قرار می‌گیرد. قطب شمال‌جوی سوزن به سمت ناحیه‌ای نزدیک قطب جنوب مغناطیسی زمین جهت می‌گیرد.","سوزن مغناطیسی　🧭　جهت میدان"]};
-function showExperiment(key){state.experiment=key;$$("[data-exp]").forEach(b=>b.classList.toggle("active",b.dataset.exp===key));const d=expData[key];$("#experimentContent").innerHTML="<h3>"+d[0]+"</h3><p>"+d[1]+"</p><div class='experiment-visual'>"+d[2]+"</div>"}
-$$("[data-exp]").forEach(b=>b.addEventListener("click",()=>showExperiment(b.dataset.exp)));
+const magnetState={experiment:"field",strength:50,flip:false,showFields:true,compass:{x:530,y:120},current:2,turns:20,motion:0};
+const magnetInfo={
+field:["میدان آهن‌ربای میله‌ای","قطب‌نما در هر نقطه جهت میدان را نشان می‌دهد. بیرون آهن‌ربا، میدان از N به S است.","خطوط میدان در بیرون آهن‌ربا از قطب شمال به قطب جنوب رسم می‌شوند و یکدیگر را قطع نمی‌کنند."],
+oersted:["آزمایش اورستد","اورستد مشاهده کرد جریان الکتریکی می‌تواند عقربهٔ قطب‌نما را منحرف کند. با معکوس‌کردن جریان، جهت میدان نیز عوض می‌شود.","جریان الکتریکی در اطراف سیم مستقیم، میدان مغناطیسی دایره‌ای ایجاد می‌کند."],
+faraday:["آزمایش القای فارادی","حرکت نسبی آهن‌ربا و سیم‌پیچ باعث تغییر شار مغناطیسی می‌شود. تغییر سریع‌تر شار، ولتاژ القایی بیشتری ایجاد می‌کند.","تغییر شار مغناطیسی عبوری از سیم‌پیچ می‌تواند ولتاژ القایی ایجاد کند."],
+electromagnet:["آهن‌ربای الکتریکی","با عبور جریان از سیم‌پیچ میدان مغناطیسی ایجاد می‌شود. هستهٔ آهنی می‌تواند میدان را تقویت کند.","افزایش جریان و تعداد دور سیم‌پیچ، میدان آهن‌ربای الکتریکی را تقویت می‌کند."]};
+function magnetControlMarkup(){
+ const k=magnetState.experiment;
+ if(k==="field")return '<label class="field-label" for="magStrength">قدرت آهن‌ربا <output id="magStrengthOut">'+magnetState.strength+'٪</output></label><input id="magStrength" type="range" min="10" max="100" value="'+magnetState.strength+'"><label class="switch-row"><span>معکوس‌کردن قطب‌ها</span><input type="checkbox" id="flipPoles" '+(magnetState.flip?'checked':'')+'></label><label class="switch-row"><span>نمایش خطوط میدان</span><input type="checkbox" id="fieldLines" '+(magnetState.showFields?'checked':'')+'></label>';
+ if(k==="oersted")return '<label class="switch-row"><span>عبور جریان از سیم</span><input type="checkbox" id="oerstedCurrent" '+(magnetState.current>0?'checked':'')+'></label><label class="field-label" for="magCurrent">شدت جریان <output id="magCurrentOut">'+magnetState.current.toFixed(1)+' A</output></label><input id="magCurrent" type="range" min="0" max="5" step=".1" value="'+magnetState.current+'"><button class="secondary-btn" id="reverseCurrent" type="button">معکوس‌کردن جهت جریان</button>';
+ if(k==="faraday")return '<label class="field-label" for="magMotion">سرعت حرکت آهن‌ربا <output id="magMotionOut">'+magnetState.motion+'٪</output></label><input id="magMotion" type="range" min="-100" max="100" value="'+magnetState.motion+'"><button class="secondary-btn" id="moveMagnet" type="button">حرکت رفت‌وبرگشتی آهن‌ربا</button>';
+ return '<label class="field-label" for="coilTurns">تعداد دور سیم‌پیچ <output id="coilTurnsOut">'+magnetState.turns+'</output></label><input id="coilTurns" type="range" min="5" max="100" step="5" value="'+magnetState.turns+'"><label class="field-label" for="coilCurrent">شدت جریان <output id="coilCurrentOut">'+magnetState.current.toFixed(1)+' A</output></label><input id="coilCurrent" type="range" min="0" max="5" step=".1" value="'+magnetState.current+'">';
+}
+function renderMagnet(){
+ const k=magnetState.experiment,info=magnetInfo[k],g=$("#fieldPaths"),overlay=$("#experimentOverlay");
+ $("#magnetTitle").textContent=info[0];$("#magnetSubtitle").textContent=k==="field"?"قطب‌نما را روی صفحه جابه‌جا کن.":"پارامترها را تغییر بده و نتیجه را مشاهده کن.";
+ $("#magnetFact").textContent=info[2];$("#magnetExplanation").textContent=info[1];$("#magnetControls").innerHTML=magnetControlMarkup();
+ $$("[data-exp]").forEach(x=>x.classList.toggle("active",x.dataset.exp===k));
+ const flip=magnetState.flip;$("#magNorth").setAttribute("fill",flip?"#477fd5":"#ef6578");$("#magSouth").setAttribute("fill",flip?"#ef6578":"#477fd5");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";
+ $("#magnetObject").setAttribute("opacity",k==="oersted"||k==="electromagnet"?".12":"1");$("#magnetObject").removeAttribute("transform");g.innerHTML="";overlay.innerHTML="";
+ if(k==="field"&&magnetState.showFields){for(let i=0;i<7;i++){const y=90+i*37,s=30+i*11,p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M250 202 C "+(150-s)+" "+(y-80)+" "+(570+s)+" "+(y-80)+" 470 202 C "+(570+s)+" "+(y+80)+" "+(150-s)+" "+(y+80)+" 250 202");p.setAttribute("class","field-path");p.setAttribute("opacity",String(.2+magnetState.strength/125));g.appendChild(p)}}
+ if(k==="oersted"){overlay.innerHTML='<path d="M80 205 H640" stroke="#f4cb69" stroke-width="5"/><text x="90" y="180" fill="#f4cb69" font-size="15">سیم حامل جریان</text>';$("#compassNeedle").setAttribute("transform","translate(360 120) rotate("+(magnetState.current*18*(flip?-1:1))+")")}
+ else if(k==="faraday"){const dx=magnetState.motion*.65;$("#magnetObject").setAttribute("transform","translate("+dx+" 0)");overlay.innerHTML='<g fill="none" stroke="#53d8e8" stroke-width="4">'+Array.from({length:7},(_,i)=>'<path d="M'+(500+i*9)+' 150 q 35 50 0 100"/>').join("")+'</g><text x="525" y="285" fill="#53d8e8" font-size="15">سیم‌پیچ</text>';$("#compassNeedle").setAttribute("transform","translate(530 120)")}
+ else if(k==="electromagnet"){overlay.innerHTML='<rect x="260" y="150" width="200" height="105" rx="15" fill="#8b9eae" opacity=".28" stroke="#b8d4e5" stroke-width="3"/>'+Array.from({length:Math.max(3,Math.round(magnetState.turns/5))},(_,i)=>'<path d="M'+(270+i*8)+' 145 q -22 55 0 115" stroke="#e9b65c" stroke-width="3" fill="none"/>').join("")+'<text x="360" y="295" fill="#e9b65c" font-size="15" text-anchor="middle">سیم‌پیچ '+magnetState.turns+' دور</text>';$("#compassNeedle").setAttribute("transform","translate(530 120) rotate("+(magnetState.current*magnetState.turns*.12)+")")}
+ else $("#compassNeedle").setAttribute("transform","translate("+magnetState.compass.x+" "+magnetState.compass.y+") rotate("+(flip?180:0)+")");
+ const field=k==="electromagnet"?magnetState.current*magnetState.turns/100:k==="oersted"?magnetState.current/5:magnetState.strength/100;
+ $("#fieldValue").textContent=Math.round(field*100)+"٪";$("#compassValue").textContent=(k==="oersted"?Math.round(magnetState.current*18):k==="electromagnet"?Math.round(magnetState.current*magnetState.turns*.12):flip?180:0)+"°";
+ if(k==="faraday")$("#magnetReadouts").innerHTML='<div class="reading"><span>سرعت حرکت</span><strong>'+Math.abs(magnetState.motion)+'٪</strong></div><div class="reading"><span>ولتاژ القایی (نمایشی)</span><strong>'+Math.abs(magnetState.motion/10).toFixed(1)+' V</strong></div>';
+ else $("#magnetReadouts").innerHTML='<div class="reading"><span>شدت نسبی میدان</span><strong id="fieldValue">'+Math.round(field*100)+'٪</strong></div><div class="reading"><span>جهت قطب‌نما</span><strong id="compassValue">'+(flip?180:0)+'°</strong></div>';
+ $("#experimentContent").innerHTML="<h3>"+info[0]+"</h3><p>"+info[1]+"</p>";bindMagnetControls();
+}
+function bindMagnetControls(){
+ const on=(id,ev,fn)=>{const e=$("#"+id);if(e)e.addEventListener(ev,fn)};
+ on("magStrength","input",e=>{magnetState.strength=+e.target.value;renderMagnet()});on("flipPoles","change",e=>{magnetState.flip=e.target.checked;renderMagnet()});on("fieldLines","change",e=>{magnetState.showFields=e.target.checked;renderMagnet()});
+ on("magCurrent","input",e=>{magnetState.current=+e.target.value;renderMagnet()});on("oerstedCurrent","change",e=>{magnetState.current=e.target.checked?2:0;renderMagnet()});on("reverseCurrent","click",()=>{magnetState.flip=!magnetState.flip;renderMagnet()});
+ on("magMotion","input",e=>{magnetState.motion=+e.target.value;renderMagnet()});on("moveMagnet","click",()=>{magnetState.motion=magnetState.motion>=0?-70:70;renderMagnet()});on("coilTurns","input",e=>{magnetState.turns=+e.target.value;renderMagnet()});on("coilCurrent","input",e=>{magnetState.current=+e.target.value;renderMagnet()});
+}
+$$("[data-exp]").forEach(x=>x.addEventListener("click",()=>{magnetState.experiment=x.dataset.exp;renderMagnet()}));
+$("#resetMagnet").addEventListener("click",()=>{Object.assign(magnetState,{experiment:"field",strength:50,flip:false,showFields:true,compass:{x:530,y:120},current:2,turns:20,motion:0});renderMagnet()});
+let compassDrag=false;$("#magnetSvg").addEventListener("pointerdown",e=>{if(magnetState.experiment==="field"&&e.target.closest("#compassNeedle")){compassDrag=true;$("#magnetSvg").setPointerCapture(e.pointerId);e.preventDefault()}});
+$("#magnetSvg").addEventListener("pointermove",e=>{if(!compassDrag)return;const s=$("#magnetSvg"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());magnetState.compass.x=Math.max(45,Math.min(675,q.x));magnetState.compass.y=Math.max(45,Math.min(365,q.y));$("#compassNeedle").setAttribute("transform","translate("+magnetState.compass.x+" "+magnetState.compass.y+")")});
+["pointerup","pointercancel"].forEach(t=>$("#magnetSvg").addEventListener(t,()=>compassDrag=false));
 const opticData={
 reflection:["بازتاب نور","زاویهٔ تابش و زاویهٔ بازتاب نسبت به خط عمود بر سطح سنجیده می‌شوند و با یکدیگر برابرند."],
 refraction:["شکست نور","وقتی نور با زاویه وارد محیطی با ضریب شکست متفاوت می‌شود، سرعت و معمولاً جهت انتشار آن تغییر می‌کند. قانون اسنل: n₁ sinθ₁ = n₂ sinθ₂."],
@@ -95,7 +133,7 @@ $("#angle").addEventListener("input",e=>{state.angle=Number(e.target.value);draw
 $("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("#themeBtn").textContent=document.body.classList.contains("light")?"☾":"☼";localStorage.setItem("iphysic-theme",document.body.classList.contains("light")?"light":"dark")});
 if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☾"}
 $("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
-circuit();magnet();drawOptics();showExperiment("oersted");
+circuit();renderMagnet();drawOptics();
 if ("serviceWorker" in navigator) {
   let appRegistration;
   let reloadingForUpdate = false;
@@ -133,7 +171,7 @@ if ("serviceWorker" in navigator) {
 
   window.addEventListener("load",async()=>{
     try{
-      appRegistration=await navigator.serviceWorker.register("./sw.js?v=4",{updateViaCache:"none"});
+      appRegistration=await navigator.serviceWorker.register("./sw.js?v=5",{updateViaCache:"none"});
       const check=async()=>{
         await appRegistration.update();
         if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();

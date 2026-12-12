@@ -1,9 +1,9 @@
-const CACHE = "iphysic-shell-v5";
+const CACHE = "iphysic-shell-v6";
 const FILES = [
   "./",
   "./index.html",
-  "./app.css?v=4",
-  "./app.js?v=4",
+  "./app.css?v=5",
+  "./app.js?v=5",
   "./manifest.webmanifest",
   "./assets/images/atom.svg"
 ];

@@ -108,58 +108,60 @@ if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add(
 $("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
 circuit();magnet();drawOptics();showExperiment("oersted");
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      const hadController = Boolean(navigator.serviceWorker.controller);
-      const registration = await navigator.serviceWorker.register("./sw.js?v=3", {
-        updateViaCache: "none"
-      });
+  let appRegistration;
+  let reloadingForUpdate = false;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
 
-      await registration.update();
+  function showUpdateNotice() {
+    if (document.getElementById("appUpdateNotice")) return;
+    const notice = document.createElement("div");
+    notice.id = "appUpdateNotice";
+    notice.dir = "rtl";
+    notice.innerHTML = '<span><strong>نسخهٔ جدید iPhysic آماده است.</strong><small>برای دریافت تغییرات، برنامه را تازه‌سازی کن.</small></span><button type="button">به‌روزرسانی</button>';
+    Object.assign(notice.style, {
+      position:"fixed",zIndex:"9999",insetInline:"14px",bottom:"18px",
+      display:"flex",alignItems:"center",justifyContent:"space-between",
+      gap:"12px",flexWrap:"wrap",padding:"13px 16px",borderRadius:"15px",
+      background:"#123149",color:"#f4fbff",border:"1px solid #39d5e8",
+      boxShadow:"0 12px 35px #0007",font:"600 13px Vazirmatn,sans-serif"
+    });
+    const button=notice.querySelector("button");
+    Object.assign(button.style,{border:"0",borderRadius:"9px",padding:"9px 13px",background:"linear-gradient(100deg,#39d5e8,#4b9dff)",color:"#061528",font:"700 12px Vazirmatn,sans-serif"});
+    notice.querySelector("small").style.cssText="display:block;color:#b8d2e3;font-size:11px;margin-top:3px";
+    button.addEventListener("click",()=>{
+      if(appRegistration?.waiting) appRegistration.waiting.postMessage({type:"SKIP_WAITING"});
+      else window.location.reload();
+    });
+    document.body.appendChild(notice);
+  }
 
-      const showUpdateNotice = () => {
-        if (document.getElementById("appUpdateNotice")) return;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(reloadingForUpdate)return;
+    reloadingForUpdate=true;
+    window.location.reload();
+  });
 
-        const notice = document.createElement("div");
-        notice.id = "appUpdateNotice";
-        notice.dir = "rtl";
-        notice.innerHTML = '<span>نسخهٔ جدید iPhysic آماده است.</span><button type="button">بارگذاری نسخهٔ جدید</button>';
-        Object.assign(notice.style, {
-          position: "fixed", zIndex: "9999", insetInline: "14px",
-          bottom: "18px", display: "flex", alignItems: "center",
-          justifyContent: "space-between", gap: "12px", flexWrap: "wrap",
-          padding: "13px 16px", borderRadius: "15px",
-          background: "#123149", color: "#f4fbff",
-          border: "1px solid #39d5e8", boxShadow: "0 12px 35px #0007",
-          font: "600 13px Vazirmatn, sans-serif"
-        });
-
-        const button = notice.querySelector("button");
-        Object.assign(button.style, {
-          border: "0", borderRadius: "9px", padding: "9px 13px",
-          background: "linear-gradient(100deg,#39d5e8,#4b9dff)",
-          color: "#061528", font: "700 12px Vazirmatn, sans-serif"
-        });
-        button.addEventListener("click", () => window.location.reload());
-        document.body.appendChild(notice);
+  window.addEventListener("load",async()=>{
+    try{
+      appRegistration=await navigator.serviceWorker.register("./sw.js?v=4",{updateViaCache:"none"});
+      const check=async()=>{
+        await appRegistration.update();
+        if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
       };
-
-      if (hadController && registration.waiting) showUpdateNotice();
-
-      registration.addEventListener("updatefound", () => {
-        const worker = registration.installing;
-        if (!worker) return;
-        worker.addEventListener("statechange", () => {
-          if (worker.state === "installed" && hadController) showUpdateNotice();
+      if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
+      appRegistration.addEventListener("updatefound",()=>{
+        const worker=appRegistration.installing;
+        if(!worker)return;
+        worker.addEventListener("statechange",()=>{
+          if(worker.state==="installed" && navigator.serviceWorker.controller) showUpdateNotice();
         });
       });
-
-      window.addEventListener("focus", () => registration.update());
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") registration.update();
+      if(isStandalone) await check();
+      window.addEventListener("focus",()=>check().catch(()=>{}));
+      document.addEventListener("visibilitychange",()=>{
+        if(document.visibilityState==="visible")check().catch(()=>{});
       });
-    } catch (error) {
-      console.error("iPhysic update check failed:", error);
-    }
+    }catch(error){console.error("iPhysic update check failed:",error);}
   });
 }

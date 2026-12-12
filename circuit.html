@@ -1,0 +1,45 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071426"><meta name="description" content="مدار بساز، قطعات را جابه‌جا کن و رفتار جریان، ولتاژ و مقاومت را بررسی کن."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml"><link rel="stylesheet" href="./app.css?v=7"><title>آزمایشگاه الکتریسیته | iPhysic</title></head><body class="lab-page"><header class="topbar"><a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a><nav class="main-nav" id="mainNav"><a  href="./index.html">خانه</a><a class="active" href="./circuit.html">الکتریسیته</a><a  href="./magnetism.html">مغناطیس</a><a  href="./optics.html">نور و اپتیک</a></nav><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button></div></header><main class="lab-main"><section class="lab-page-intro page-wrap"><a class="back-link" href="./index.html">← بازگشت به مرکز آزمایشگاه‌ها</a><span class="eyebrow">iPHYSIC / INTERACTIVE LAB</span><h1>آزمایشگاه الکتریسیته</h1><p>مدار بساز، قطعات را جابه‌جا کن و رفتار جریان، ولتاژ و مقاومت را بررسی کن.</p></section><section class="lab-section page-wrap" id="circuit">
+<div class="section-head"><div><span class="eyebrow">01 / CIRCUIT CONSTRUCTION KIT</span><h2>کارگاه ساخت مدار</h2><p>قطعات را روی صفحه قرار بده، ترمینال‌ها را به هم وصل کن و مدار خودت را بساز.</p></div><span class="section-symbol">ϟ</span></div>
+<div class="circuit-workbench">
+ <aside class="control-panel circuit-tools">
+  <div class="tool-heading"><span class="tool-icon">⌘</span><div><h3>جعبه ابزار</h3><p class="muted">برای افزودن قطعه انتخاب کن</p></div></div>
+  <div class="component-grid">
+   <button class="part" data-add="battery"><b>▰</b><span>باتری</span></button>
+   <button class="part" data-add="lamp"><b>⊗</b><span>لامپ</span></button>
+   <button class="part" data-add="resistor"><b>▱</b><span>مقاومت</span></button>
+   <button class="part" data-add="ammeter"><b>A</b><span>آمپرسنج</span></button>
+   <button class="part" data-add="voltmeter"><b>V</b><span>ولت‌سنج</span></button>
+   <button class="part" data-add="ohmmeter"><b>Ω</b><span>اهم‌سنج</span></button>
+  </div>
+  <div class="control-divider"></div>
+  <div class="tool-heading"><span class="tool-icon">⌁</span><div><h3>ابزار کار</h3><p class="muted">حالت تعامل با صفحه</p></div></div>
+  <div class="tool-actions">
+   <button class="tool-action active" id="selectTool">↖ انتخاب و جابه‌جایی</button>
+   <button class="tool-action" id="wireTool">⌁ اتصال سیم</button>
+   <button class="tool-action" id="deleteTool">⌫ حذف قطعه یا سیم</button>
+   <button class="tool-action" id="rotatePart">⟳ چرخاندن قطعه</button>
+  </div>
+  <div class="control-divider"></div>
+  <label class="field-label" for="voltage">ولتاژ باتری <output id="voltageOut">۶ V</output></label><input id="voltage" type="range" min="1" max="24" value="6">
+  <label class="field-label" for="resistance">مقاومت قطعهٔ انتخابی <output id="resistanceOut">۱۲ Ω</output></label><input id="resistance" type="range" min="1" max="100" value="12">
+  <label class="field-label" for="wireLength">مقاومت سیم <output id="wireOut">۰٫۲ Ω</output></label><input id="wireLength" type="range" min="0" max="20" value="2">
+  <label class="switch-row"><span>نمایش جهت جریان قراردادی</span><input id="currentDirection" type="checkbox" checked></label>
+  <label class="switch-row"><span>نمایش حرکت الکترون‌ها</span><input id="electronDirection" type="checkbox"></label>
+  <button class="reset-btn" id="resetCircuit">بازنشانی محیط کار</button>
+ </aside>
+ <div class="sim-panel circuit-editor">
+  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">برای اتصال آسان، ابزار سیم را بزن و سپس دو قطعه را لمس کن.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
+  <div class="editor-toolbar"><button id="runCircuit" class="run-btn">▶ اجرای شبیه‌سازی</button><button id="clearWires" class="mini-tool">پاک‌کردن سیم‌ها</button><span class="zoom-label">نمای آموزشی · مدار DC</span></div>
+  <div class="circuit-stage editor-stage"><svg id="circuitSvg" viewBox="0 0 760 460" role="application" aria-label="میز تعاملی ساخت مدار"><defs><pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#6a91aa" opacity=".22"/></pattern><filter id="lampGlow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="760" height="460" fill="url(#gridDots)"/><g id="circuitWires"></g><g id="currentArrows"></g><g id="circuitParts"></g><g id="wirePreview"></g></svg></div>
+  <div class="editor-hint" id="connectionHint">اتصال آسان: ابزار «اتصال سیم» را انتخاب کن، قطعهٔ اول و سپس قطعهٔ دوم را لمس کن. برای اتصال دقیق‌تر، ترمینال‌ها را هم می‌توانی انتخاب کنی.</div>
+  <div class="readings">
+   <div class="reading"><span>شدت جریان مدار</span><strong id="ampReading">— <small>A</small></strong></div>
+   <div class="reading"><span>ولتاژ منبع</span><strong id="voltReading">۶٫۰۰ <small>V</small></strong></div>
+   <div class="reading"><span>مقاومت معادل</span><strong id="ohmReading">— <small>Ω</small></strong></div>
+   <div class="reading"><span>توان مصرفی</span><strong id="powerReading">— <small>W</small></strong></div>
+  </div>
+  <div class="explain-box" id="circuitExplain">ابتدا قطعات را اضافه کن و با ابزار اتصال، ترمینال‌ها را به هم وصل کن. مدار باز جریان ندارد.</div>
+  <div class="added-list"><div class="list-head"><b>قطعات و اتصالات</b><span id="partCount">۲ قطعه · ۰ سیم</span></div><div id="partsList" class="parts-list"></div></div>
+ </div>
+</div>
+</section></main><footer class="site-footer page-wrap"><span>iPhysic · آزمایشگاه تعاملی علوم</span><a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a></footer><script src="./app.js?v=7" defer></script></body></html>

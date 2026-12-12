@@ -5,6 +5,7 @@ const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:
 // Interactive circuit construction kit: explicit terminals, wires and DC network solving.
 const circuitState={parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,pendingPart:null,running:false};
 const circuitLabels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
+if($("#circuitSvg")){
 const circuitSvg=$("#circuitSvg");
 const terminalPositions=p=>{const a=p.rotation%180===0?[[-34,0],[34,0]]:[[0,-34],[0,34]];return a.map(([x,y])=>({x:p.x+x,y:p.y+y,key:p.id+":"+(x<0||y<0?0:1)}));};
 const partResistance=p=>p.type==="lamp"?12:p.type==="resistor"?(p.resistance||circuitState.resistance):p.type==="ammeter"?.02:p.type==="voltmeter"?1e9:p.type==="ohmmeter"?1e9:null;
@@ -71,6 +72,8 @@ function endDrag(){if(drag){drag=null;solveCircuit()}}circuitSvg.addEventListene
 ["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",()=>{drawCircuit()}));
 $("#resetCircuit").addEventListener("click",()=>{Object.assign(circuitState,{parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,running:false});$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#runCircuit").textContent="▶ اجرای شبیه‌سازی";setTool("select");drawCircuit();solveCircuit()});
 drawCircuit();setReadings(null);
+}
+if($("#magnetSvg")){
 const magnetState={experiment:"field",strength:50,flip:false,showFields:true,compass:{x:530,y:120},current:2,turns:20,motion:0};
 const magnetInfo={
 field:["میدان آهن‌ربای میله‌ای","قطب‌نما در هر نقطه جهت میدان را نشان می‌دهد. بیرون آهن‌ربا، میدان از N به S است.","خطوط میدان در بیرون آهن‌ربا از قطب شمال به قطب جنوب رسم می‌شوند و یکدیگر را قطع نمی‌کنند."],
@@ -113,6 +116,8 @@ $("#resetMagnet").addEventListener("click",()=>{Object.assign(magnetState,{exper
 let compassDrag=false;$("#magnetSvg").addEventListener("pointerdown",e=>{if(magnetState.experiment==="field"&&e.target.closest("#compassNeedle")){compassDrag=true;$("#magnetSvg").setPointerCapture(e.pointerId);e.preventDefault()}});
 $("#magnetSvg").addEventListener("pointermove",e=>{if(!compassDrag)return;const s=$("#magnetSvg"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());magnetState.compass.x=Math.max(45,Math.min(675,q.x));magnetState.compass.y=Math.max(45,Math.min(365,q.y));$("#compassNeedle").setAttribute("transform","translate("+magnetState.compass.x+" "+magnetState.compass.y+")")});
 ["pointerup","pointercancel"].forEach(t=>$("#magnetSvg").addEventListener(t,()=>compassDrag=false));
+}
+if($("#opticDrawing")){
 const opticData={
 reflection:["بازتاب نور","زاویهٔ تابش و زاویهٔ بازتاب نسبت به خط عمود بر سطح سنجیده می‌شوند و با یکدیگر برابرند."],
 refraction:["شکست نور","وقتی نور با زاویه وارد محیطی با ضریب شکست متفاوت می‌شود، سرعت و معمولاً جهت انتشار آن تغییر می‌کند. قانون اسنل: n₁ sinθ₁ = n₂ sinθ₂."],
@@ -130,10 +135,11 @@ function drawOptics(){
 }
 $$("[data-optic]").forEach(b=>b.addEventListener("click",()=>{state.optic=b.dataset.optic;$$("[data-optic]").forEach(x=>x.classList.toggle("active",x===b));drawOptics()}));
 $("#angle").addEventListener("input",e=>{state.angle=Number(e.target.value);drawOptics()});$("[data-angle]").forEach(b=>b.addEventListener("click",()=>{state.angle=Number(b.dataset.angle);$("#angle").value=state.angle;drawOptics()}));$("#refractive").addEventListener("input",e=>{state.index=Number(e.target.value);drawOptics()});
+}
 $("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("#themeBtn").textContent=document.body.classList.contains("light")?"☾":"☼";localStorage.setItem("iphysic-theme",document.body.classList.contains("light")?"light":"dark")});
 if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☾"}
 $("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
-circuit();renderMagnet();drawOptics();
+
 if ("serviceWorker" in navigator) {
   let appRegistration;
   let reloadingForUpdate = false;
@@ -171,7 +177,7 @@ if ("serviceWorker" in navigator) {
 
   window.addEventListener("load",async()=>{
     try{
-      appRegistration=await navigator.serviceWorker.register("./sw.js?v=5",{updateViaCache:"none"});
+      appRegistration=await navigator.serviceWorker.register("./sw.js?v=7",{updateViaCache:"none"});
       const check=async()=>{
         await appRegistration.update();
         if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();

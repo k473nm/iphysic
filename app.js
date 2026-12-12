@@ -33,7 +33,7 @@ function solveCircuit(){
  if(!circuitState.running){$("#simulationStatus").textContent="آمادهٔ ساخت";return setReadings(null)}
  if(!batteries.length||!loads.length){$("#simulationStatus").textContent="مدار ناقص";return setReadings(null)}
  const {root}=connectedGroups(),battery=batteries[0],bt=terminalPositions(battery),positive=root(bt[0].key),negative=root(bt[1].key);
- const nodes=new Set();circuitState.parts.forEach(p=>{const t=terminalPositions(p);t.forEach(x=>nodes.add(root(x.key)))});
+ const nodes=new Set();circuitState.parts.filter(p=>p.type==="battery"||["lamp","resistor"].includes(p.type)).forEach(p=>{const t=terminalPositions(p);t.forEach(x=>nodes.add(root(x.key)))});
  if(positive===negative){$("#simulationStatus").textContent="اتصال کوتاه";return setReadings(null)}
  const unknown=[...nodes].filter(n=>n!==negative),index=new Map(unknown.map((n,i)=>[n,i])),n=unknown.length,m=1,N=n+m;
  const A=Array.from({length:N},()=>Array(N+1).fill(0));

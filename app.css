@@ -97,3 +97,14 @@ body.light .editor-stage{background-color:#eaf4fb}body.light .tool-action,body.l
 .part-chip button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
 .refraction-controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.control-hint{font-size:11px;line-height:1.9;color:var(--muted);margin:10px 0 0}.refraction-controls input[type=range]{margin-bottom:5px}
+
+.magnet-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.magnet-tabs .tab{min-height:42px;font-weight:700}.magnet-tabs .tab:last-child{grid-column:1/-1}.magnet-tip{margin-top:10px}.control-hint{font-size:11px;line-height:1.9;color:var(--muted);margin:10px 0}
+.magnet-knowledge{padding-block:12px 80px}.magnet-knowledge-heading{margin-bottom:22px}.magnet-knowledge-heading h2{font-size:clamp(25px,3vw,34px);margin:8px 0}.magnet-knowledge-heading p{color:var(--muted);font-size:13px;margin:0}
+.magnet-knowledge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.magnet-knowledge-card{position:relative;min-width:0;padding:19px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,var(--panel),var(--panel2))}
+.knowledge-number{position:absolute;top:13px;left:15px;color:var(--cyan);font-size:10px;font-weight:900}.knowledge-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:#39d5e817;border:1px solid #39d5e833;color:var(--cyan);font-size:22px;margin-bottom:13px}
+.magnet-knowledge-card h3{font-size:15px;margin:0 0 7px}.magnet-knowledge-card p{font-size:11px;line-height:2.1;color:var(--muted);margin:0}
+.magnet-history{margin-top:28px;padding:23px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--panel),#102b43)}.magnet-history h3{margin:7px 0 3px;font-size:20px}.magnet-history>div:first-child p{margin:0;color:var(--muted);font-size:12px}
+.history-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}.history-track article{padding:14px;border-top:2px solid #39d5e866;background:#ffffff06;border-radius:0 0 12px 12px}
+.history-track article>b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#39d5e81c;color:var(--cyan);font-size:11px;margin-bottom:9px}.history-track strong{font-size:12px}.history-track p{font-size:10px;line-height:2;color:var(--muted);margin:5px 0 0}
+body.light .magnet-knowledge-card,body.light .magnet-history{background:linear-gradient(145deg,#fff,#edf5fb)}
+@media(max-width:1000px){.magnet-knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.magnet-knowledge-grid{grid-template-columns:1fr}.history-track{grid-template-columns:1fr 1fr}.magnet-knowledge{padding-bottom:50px}}@media(max-width:390px){.history-track{grid-template-columns:1fr}.magnet-tabs .tab{font-size:10px;padding-inline:5px}}

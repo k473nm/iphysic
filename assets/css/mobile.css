@@ -1,31 +1,37 @@
-/* Responsive layout for narrow screens and touch-first devices.
-   This file is loaded after style.css and is the single mobile override layer. */
+/* iPhysic responsive system
+   One mobile override layer. Desktop layout remains in style.css. */
 
-@media (max-width: 760px), (pointer: coarse) {
-  html,
-  body {
+@media screen and (max-width: 760px), screen and (pointer: coarse) {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
     width: 100%;
     min-width: 0 !important;
     max-width: 100%;
-    overflow-x: clip;
+    overflow-x: hidden;
   }
 
-  body {
-    min-width: 0 !important;
+  body { min-height: 100vh; }
+
+  main, section, article, footer, header, nav,
+  .wrap, .hero, .stats, .section, .learning,
+  .lab-grid, .lab-card, .lab-content, .sim-layout,
+  .sim-panel, .sim-view, .sim-controls {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .header {
-    position: sticky !important;
+    position: sticky;
     top: 0;
     z-index: 100;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 40px 40px !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px 40px;
     align-items: center;
     gap: 8px;
     width: 100%;
-    min-width: 0 !important;
     min-height: 64px;
-    padding: 8px 14px !important;
+    padding: 8px 14px;
   }
 
   .header > .brand {
@@ -35,10 +41,15 @@
     font-size: 19px;
   }
 
-  .header > .brand .brand-icon {
-    width: 35px;
-    height: 35px;
+  .header > .header-actions {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin: 0;
   }
+
+  .header .header-cta { display: none !important; }
 
   .header > .menu-toggle {
     display: flex !important;
@@ -51,8 +62,6 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    margin: 0;
-    padding: 0;
   }
 
   .header > .menu-toggle i {
@@ -63,26 +72,15 @@
     background: currentColor;
   }
 
-  .header > .header-actions {
-    display: flex !important;
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    margin: 0 !important;
-  }
-
-  .header .header-cta {
-    display: none !important;
-  }
-
   .header > #mainNav {
-    position: absolute !important;
-    top: calc(100% + 5px) !important;
-    right: 12px !important;
-    left: 12px !important;
-    display: none !important;
-    width: auto !important;
-    min-width: 0 !important;
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 12px;
+    left: 12px;
+    z-index: 110;
+    display: none;
+    width: auto;
+    min-width: 0;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -93,21 +91,11 @@
     box-shadow: var(--shadow);
   }
 
-  .header > #mainNav.open {
-    display: flex !important;
-  }
+  .header > #mainNav.open { display: flex; }
+  .header > #mainNav a { padding: 11px 4px; }
+  .header > #mainNav a.active::after { display: none; }
 
-  .header > #mainNav a {
-    padding: 11px 4px;
-  }
-
-  main {
-    display: block;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-  }
+  main { display: block; width: 100%; margin: 0; }
 
   .wrap,
   .hero.wrap,
@@ -116,194 +104,95 @@
   .learning.wrap,
   .lab-grid,
   .sim-layout {
-    width: calc(100% - 28px) !important;
-    max-width: 620px !important;
-    min-width: 0 !important;
-    margin-right: auto !important;
-    margin-left: auto !important;
+    width: calc(100% - 32px);
+    max-width: 620px;
+    margin-inline: auto;
   }
 
   .hero.wrap {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 12px;
-    min-height: 0 !important;
-    padding: 34px 0 22px !important;
+    min-height: 0;
+    padding-block: 34px 22px;
   }
 
-  .hero-copy,
-  .hero-copy > *,
-  .hero-visual {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
+  .hero-copy, .hero-copy > *, .hero-visual {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero h1 {
     max-width: 100%;
-    font-size: clamp(30px, 8vw, 44px) !important;
+    font-size: clamp(29px, 7.5vw, 44px);
+    letter-spacing: -1px;
     overflow-wrap: anywhere;
   }
 
-  .hero-copy > p {
-    max-width: 100%;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-  }
-
-  .hero-actions,
-  .hero-points {
-    flex-wrap: wrap;
-    min-width: 0;
-  }
-
-  .hero-actions .btn {
-    min-height: 43px;
-    padding: 0 12px;
-    font-size: 10px;
-  }
+  .hero-copy > p { font-size: 12px; overflow-wrap: anywhere; }
+  .hero-actions, .hero-points { min-width: 0; flex-wrap: wrap; }
+  .hero-actions .btn { min-height: 44px; padding-inline: 12px; }
 
   .hero-visual {
-    position: relative;
-    min-height: 245px !important;
-    margin: 0 !important;
+    min-height: 250px;
+    margin: 0;
     overflow: hidden;
     transform: none !important;
   }
 
-  .orbit-one {
-    width: min(58vw, 230px) !important;
-    height: min(82vw, 290px) !important;
-  }
-
-  .orbit-two {
-    width: min(82vw, 290px) !important;
-    height: min(58vw, 210px) !important;
-  }
-
-  .orbit-three {
-    width: min(84vw, 300px) !important;
-    height: min(84vw, 300px) !important;
-  }
-
-  .atom-core {
-    width: min(42vw, 150px) !important;
-    height: min(42vw, 150px) !important;
-  }
+  .orbit-one { width: min(58vw, 230px); height: min(82vw, 290px); }
+  .orbit-two { width: min(82vw, 290px); height: min(58vw, 210px); }
+  .orbit-three { width: min(84vw, 300px); height: min(84vw, 300px); }
+  .atom-core { width: min(42vw, 150px); height: min(42vw, 150px); }
 
   .float-card {
-    min-width: 0 !important;
-    max-width: 47% !important;
+    min-width: 0;
+    max-width: 48%;
     gap: 6px;
-    padding: 7px !important;
+    padding: 7px;
   }
 
-  .float-card > i {
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-  }
-
-  .float-card b {
-    font-size: 8px;
-  }
-
-  .float-card small {
-    font-size: 7px;
-  }
-
-  .visual-caption {
-    max-width: 90%;
-    font-size: 7px;
-    text-align: center;
-  }
+  .float-card > i { flex: 0 0 28px; width: 28px; height: 28px; }
+  .float-card b { font-size: 8px; }
+  .float-card small { font-size: 7px; }
+  .visual-caption { max-width: 90%; font-size: 7px; text-align: center; }
 
   .stats {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    padding: 14px;
   }
+  .stats > i { display: none; }
+  .stats > div { min-width: 0; }
 
-  .stats > i {
-    display: none !important;
-  }
+  .section { padding-block: 52px; }
+  .section-head { align-items: flex-start; gap: 12px; }
+  .section-head h2, .learning h2 { font-size: clamp(24px, 6vw, 31px); }
+  .section-head p { font-size: 10px; }
+  .section-count { display: none; }
 
-  .stats > div {
-    min-width: 0;
-    gap: 7px;
-  }
-
-  .stats b {
-    font-size: 15px;
-  }
-
-  .stats span {
-    font-size: 9px;
-  }
-
-  .section {
-    padding-block: 58px !important;
-  }
-
-  .section-head {
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-
-  .section-head h2,
-  .learning h2 {
-    font-size: clamp(24px, 6vw, 30px) !important;
-  }
-
-  .section-head p {
-    font-size: 10px;
-  }
-
-  .section-count {
-    display: none;
-  }
-
-  .lab-grid,
-  .sim-layout,
-  .learning {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
+  .lab-grid, .sim-layout, .learning {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
-  .lab-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    min-width: 0;
-  }
-
-  .lab-art {
-    height: 140px;
-    min-height: 140px;
-  }
-
-  .lab-content {
-    min-width: 0;
-    padding: 16px;
-  }
-
-  .lab-content p {
-    min-height: 0;
-  }
+  .lab-card { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .lab-art { height: 140px; min-height: 140px; }
+  .lab-content { padding: 16px; }
+  .lab-content p { min-height: 0; overflow-wrap: anywhere; }
 
   .sim-tabs {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    min-width: 0;
   }
 
   .sim-tab {
     display: flex;
-    min-width: 0 !important;
+    min-width: 0;
     min-height: 70px;
     flex-direction: column;
     align-items: center;
@@ -313,186 +202,71 @@
     text-align: center;
   }
 
-  .sim-tab > i {
-    flex: 0 0 28px;
-    width: 28px;
-    height: 28px;
-  }
+  .sim-tab > i { flex: 0 0 28px; width: 28px; height: 28px; }
+  .sim-tab span { min-width: 0; flex: initial; }
+  .sim-tab b { font-size: 8px; overflow-wrap: anywhere; }
+  .sim-tab small, .sim-tab em { display: none; }
 
-  .sim-tab span {
+  .sim-panel, .sim-view, .sim-controls {
+    width: 100%;
     min-width: 0;
-    flex: initial;
+    max-width: 100%;
   }
 
-  .sim-tab b {
-    font-size: 8px;
-    overflow-wrap: anywhere;
-  }
-
-  .sim-tab small,
-  .sim-tab em {
-    display: none;
-  }
-
-  .sim-panel,
-  .sim-view,
-  .sim-controls {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  .sim-panel {
-    padding: 12px !important;
-  }
-
-  .sim-title {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .sim-title h3 {
-    font-size: 14px;
-  }
-
-  .sim-badge {
-    white-space: normal;
-  }
+  .sim-panel { padding: 12px; }
+  .sim-title { align-items: flex-start; flex-wrap: wrap; }
+  .sim-title h3 { font-size: 14px; }
+  .sim-badge { white-space: normal; }
 
   .sim-view {
-    min-height: 175px;
-    overflow: hidden !important;
+    min-height: 150px;
+    overflow: hidden;
   }
 
-  .sim-view > div,
-  .sim-view svg {
+  .sim-view > div, .sim-view svg {
     display: block;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: auto;
   }
 
-  .magnet-stage {
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-  }
+  .magnet-stage { width: 100%; min-width: 0; overflow: hidden; }
+  .field-lines { width: min(70vw, 280px); }
+  .compass { right: 8%; }
 
-  .field-lines {
-    width: min(70vw, 280px);
-  }
+  .sim-controls { padding-inline: 0; }
+  .range-control { min-width: 0; }
+  .range-control input { width: 100%; max-width: 100%; }
+  .results, .results.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results > div { min-width: 0; padding: 9px; }
+  .results strong { font-size: 16px; }
+  .formula, .magnet-note { overflow-wrap: anywhere; }
 
-  .compass {
-    right: 8%;
-  }
-
-  .results,
-  .results.two {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  .results > div {
-    min-width: 0;
-    padding: 9px;
-  }
-
-  .results strong {
-    font-size: 16px;
-  }
-
-  .learning {
-    gap: 20px;
-  }
-
-  .learning-art {
-    min-height: 260px;
-    overflow: hidden;
-  }
-
-  .learning-art:before {
-    width: 210px;
-    height: 210px;
-  }
-
-  .learning-art:after {
-    width: 260px;
-    height: 170px;
-  }
-
-  .footer-main,
-  .footer-bottom {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .footer-main {
-    padding-block: 20px;
-  }
+  .learning { gap: 20px; }
+  .learning-art { min-height: 245px; overflow: hidden; }
+  .footer-main, .footer-bottom { min-width: 0; flex-wrap: wrap; gap: 12px; }
 }
 
-@media (max-width: 380px) {
-  .hero h1 {
-    font-size: 29px !important;
-  }
-
-  .hero-visual {
-    min-height: 220px !important;
-  }
-
-  .sim-panel {
-    padding: 9px !important;
-  }
-
-  .results {
-    gap: 6px;
-  }
-}
-
-/* Final mobile containment pass: prevent intrinsic content from widening the viewport. */
-@media screen and (max-width: 760px), screen and (pointer: coarse) {
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
-  body { overflow-x: hidden !important; }
-  img, svg, video, canvas, iframe { max-width: 100% !important; }
-  button, a, input, select, textarea { max-width: 100%; }
-  main, header, footer, section, article, nav, .wrap, .section,
-  .hero, .stats, .sim-section, .sim-layout, .sim-panel,
-  .lab-grid, .lab-card, .lab-content, .learning, .learning > div {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  .wrap, .hero.wrap, .stats.wrap, .section.wrap, .learning.wrap {
-    width: calc(100% - 32px) !important;
-    margin-inline: auto !important;
-  }
-  .header {
-    width: 100% !important;
-    padding-inline: 12px !important;
-    grid-template-columns: minmax(0, 1fr) 40px 40px !important;
-  }
-  .hero, .learning, .sim-layout, .lab-grid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .hero-copy, .hero-visual, .sim-panel, .sim-view,
-  .sim-controls, .lab-card, .lab-content { min-width: 0 !important; }
-  .hero-visual { transform: none !important; }
-  .lab-card { grid-template-columns: minmax(0, 1fr) !important; }
-  .sim-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .sim-tab { min-width: 0 !important; overflow-wrap: anywhere; }
-  .sim-view { width: 100% !important; overflow: hidden !important; }
-  .sim-view svg { width: 100% !important; height: auto !important; }
-  .results { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .footer-main, .footer-bottom { min-width: 0 !important; flex-wrap: wrap !important; }
-}
 @media screen and (max-width: 420px) {
-  .wrap, .hero.wrap, .stats.wrap, .section.wrap, .learning.wrap {
-    width: calc(100% - 24px) !important;
+  .wrap, .hero.wrap, .stats.wrap, .section.wrap,
+  .learning.wrap, .lab-grid, .sim-layout {
+    width: calc(100% - 24px);
   }
-  .hero h1 { font-size: clamp(27px, 8.5vw, 35px) !important; }
-  .hero-actions { display: grid !important; grid-template-columns: 1fr !important; }
-  .hero-actions .btn { width: 100% !important; }
-  .section-head { flex-wrap: wrap !important; }
-  .sim-tabs { gap: 4px !important; }
-  .sim-panel { padding: 10px !important; }
+
+  .header { grid-template-columns: minmax(0, 1fr) 36px 36px; padding-inline: 10px; }
+  .header > .menu-toggle { width: 36px; height: 36px; }
+  .brand { gap: 6px; font-size: 17px; }
+  .brand-icon { width: 32px; height: 32px; }
+  .hero h1 { font-size: clamp(27px, 8.5vw, 35px); }
+  .hero-visual { min-height: 220px; }
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-actions .btn { width: 100%; }
+  .sim-tabs { gap: 4px; }
+  .sim-panel { padding: 9px; }
+  .results { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
 }

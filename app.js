@@ -3,11 +3,11 @@ const state={parts:[{id:1,type:"battery"},{id:2,type:"lamp"}],nextId:3,voltage:6
 const labels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:"V",ohmmeter:"Ω"};
 function circuit(){
- const V=state.voltage,R=state.resistance,I=V/R,P=V*I;
- $("#voltageOut").textContent=V+" V";$("#resistanceOut").textContent=R+" Ω";$("#wireOut").textContent=state.length+" m";
+ const V=state.voltage,R=state.resistance+state.length*0.15,I=V/R,P=V*I;
+ $("#voltageOut").textContent=V+" V";$("#resistanceOut").textContent=R.toFixed(1)+" Ω";$("#wireOut").textContent=state.length+" m";
  $("#ampReading").innerHTML=I.toFixed(2)+' <small>A</small>';$("#voltReading").innerHTML=V.toFixed(2)+' <small>V</small>';$("#ohmReading").innerHTML=R+' <small>Ω</small>';$("#powerReading").innerHTML=P.toFixed(2)+' <small>W</small>';
  const types=state.parts.map(p=>p.type),has=t=>types.includes(t);
- $("#circuitExplain").textContent=has("ohmmeter")?"اهم‌سنج برای اندازه‌گیری مقاومت باید به قطعهٔ موردنظر و در مدارِ بدون برق متصل شود؛ نمایش اینجا آموزشی و مفهومی است.":has("voltmeter")?"ولت‌سنج اختلاف پتانسیل دو سر قطعه را اندازه می‌گیرد و به صورت موازی بسته می‌شود.":has("ammeter")?"آمپرسنج شدت جریان را اندازه می‌گیرد و در مسیر جریان به صورت سری قرار می‌گیرد.": "با قانون اهم: I = V ÷ R. با افزایش مقاومت، شدت جریان کاهش می‌یابد؛ با افزایش ولتاژ، شدت جریان بیشتر می‌شود.";
+ $("#circuitExplain").textContent=has("ohmmeter")?"اهم‌سنج برای اندازه‌گیری مقاومت باید به قطعهٔ موردنظر و در مدارِ بدون برق متصل شود؛ نمایش اینجا آموزشی و مفهومی است.":has("voltmeter")?"ولت‌سنج اختلاف پتانسیل دو سر قطعه را اندازه می‌گیرد و به صورت موازی بسته می‌شود.":has("ammeter")?"آمپرسنج شدت جریان را اندازه می‌گیرد و در مسیر جریان به صورت سری قرار می‌گیرد.": "مقاومت کل در این مدل از مقاومت قطعه به‌علاوه سهم ساده‌شدهٔ سیم به دست می‌آید؛ با بلندترشدن سیم، مقاومت آن بیشتر و جریان کمتر می‌شود. قانون اهم: I = V ÷ R.";
  const g=$("#circuitParts");g.innerHTML="";
  const pos={battery:[120,85],ammeter:[320,85],voltmeter:[520,180],lamp:[320,275],resistor:[120,180],ohmmeter:[420,180]};
  const selected=state.parts;
@@ -24,7 +24,7 @@ $("#partsList").addEventListener("click",e=>{const b=e.target.closest("[data-rem
 ["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",circuit));
 $("#resetCircuit").addEventListener("click",()=>{state.parts=[{id:1,type:"battery"},{id:2,type:"lamp"}];state.nextId=3;state.voltage=6;state.resistance=12;state.length=2;$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#currentDirection").checked=true;$("#electronDirection").checked=false;circuit()});
 function magnet(){
- const flip=$("#flipPoles").checked,show=$("#fieldLines").checked,group=$("#fieldPaths");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";$("#magStrengthOut").textContent=state.strength+"٪";
+ const flip=$("#flipPoles").checked,show=$("#fieldLines").checked,group=$("#fieldPaths");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";const poleRects=$("#magnetStage").querySelectorAll("rect");poleRects[0].setAttribute("fill",flip?"#477fd5":"#ef6578");poleRects[1].setAttribute("fill",flip?"#ef6578":"#477fd5");$("#magStrengthOut").textContent=state.strength+"٪";
  group.innerHTML="";if(show){for(let i=0;i<5;i++){const y=55+i*48,offset=i*12;group.insertAdjacentHTML("beforeend",'<path class="field-path" d="M'+(190-offset)+' '+y+' C '+(100-offset)+' '+(y-80)+' 520 '+(y-80)+' '+(430+offset)+' '+y+'"/><path class="field-path" d="M'+(430+offset)+' '+y+' C 520 '+(y+80)+' '+(100-offset)+' '+(y+80)+' '+(190-offset)+' '+y+'"/>')}}}
 $("#flipPoles").addEventListener("change",magnet);$("#fieldLines").addEventListener("change",magnet);$("#magStrength").addEventListener("input",e=>{state.strength=Number(e.target.value);magnet()});
 const expData={

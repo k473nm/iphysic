@@ -7,7 +7,7 @@
 <meta name="description" content="آزمایشگاه تعاملی علوم؛ مدار الکتریکی، مغناطیس و نور">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./app.css?v=3">
+<link rel="stylesheet" href="./app.css?v=4">
 <title>iPhysic | آزمایشگاه تعاملی علوم</title>
 </head>
 <body>
@@ -26,41 +26,47 @@
 <section class="intro-strip page-wrap"><span>یادگیری با تجربه</span><span>شبیه‌سازی مفهومی</span><span>مناسب علوم هشتم</span><span>قابل استفاده در موبایل</span></section>
 
 <section class="lab-section page-wrap" id="circuit">
-<div class="section-head"><div><span class="eyebrow">01 / ELECTRICITY</span><h2>کارگاه مدار الکتریکی</h2><p>اجزای مدار را انتخاب کن، مدار را تغییر بده و نتیجه را مشاهده کن.</p></div><span class="section-symbol">ϟ</span></div>
-<div class="workspace">
- <div class="control-panel">
-  <h3>افزودن اجزا</h3><p class="muted">برای افزودن هر جزء، روی آن بزن.</p>
+<div class="section-head"><div><span class="eyebrow">01 / CIRCUIT CONSTRUCTION KIT</span><h2>کارگاه ساخت مدار</h2><p>قطعات را روی صفحه قرار بده، ترمینال‌ها را به هم وصل کن و مدار خودت را بساز.</p></div><span class="section-symbol">ϟ</span></div>
+<div class="circuit-workbench">
+ <aside class="control-panel circuit-tools">
+  <div class="tool-heading"><span class="tool-icon">⌘</span><div><h3>جعبه ابزار</h3><p class="muted">برای افزودن قطعه انتخاب کن</p></div></div>
   <div class="component-grid">
-   <button class="part" data-add="battery"><b>▣</b><span>باتری</span></button>
+   <button class="part" data-add="battery"><b>▰</b><span>باتری</span></button>
    <button class="part" data-add="lamp"><b>⊗</b><span>لامپ</span></button>
-   <button class="part" data-add="resistor"><b>⌁</b><span>مقاومت</span></button>
+   <button class="part" data-add="resistor"><b>▱</b><span>مقاومت</span></button>
    <button class="part" data-add="ammeter"><b>A</b><span>آمپرسنج</span></button>
    <button class="part" data-add="voltmeter"><b>V</b><span>ولت‌سنج</span></button>
    <button class="part" data-add="ohmmeter"><b>Ω</b><span>اهم‌سنج</span></button>
   </div>
   <div class="control-divider"></div>
-  <label class="field-label" for="voltage">ولتاژ باتری <output id="voltageOut">6 V</output></label><input id="voltage" type="range" min="1" max="24" value="6">
-  <label class="field-label" for="resistance">مقاومت مدار <output id="resistanceOut">12 Ω</output></label><input id="resistance" type="range" min="1" max="100" value="12">
-  <label class="field-label" for="wireLength">طول سیم <output id="wireOut">2 m</output></label><input id="wireLength" type="range" min="1" max="10" value="2">
+  <div class="tool-heading"><span class="tool-icon">⌁</span><div><h3>ابزار کار</h3><p class="muted">حالت تعامل با صفحه</p></div></div>
+  <div class="tool-actions">
+   <button class="tool-action active" id="selectTool">↖ انتخاب و جابه‌جایی</button>
+   <button class="tool-action" id="wireTool">⌁ اتصال سیم</button>
+   <button class="tool-action" id="deleteTool">⌫ حذف قطعه یا سیم</button>
+   <button class="tool-action" id="rotatePart">⟳ چرخاندن قطعه</button>
+  </div>
+  <div class="control-divider"></div>
+  <label class="field-label" for="voltage">ولتاژ باتری <output id="voltageOut">۶ V</output></label><input id="voltage" type="range" min="1" max="24" value="6">
+  <label class="field-label" for="resistance">مقاومت قطعهٔ انتخابی <output id="resistanceOut">۱۲ Ω</output></label><input id="resistance" type="range" min="1" max="100" value="12">
+  <label class="field-label" for="wireLength">مقاومت سیم <output id="wireOut">۰٫۲ Ω</output></label><input id="wireLength" type="range" min="0" max="20" value="2">
   <label class="switch-row"><span>نمایش جهت جریان قراردادی</span><input id="currentDirection" type="checkbox" checked></label>
-  <label class="switch-row"><span>نمایش جهت حرکت الکترون‌ها</span><input id="electronDirection" type="checkbox"></label>
-  <button class="reset-btn" id="resetCircuit">بازنشانی مدار</button>
- </div>
- <div class="sim-panel">
-  <div class="sim-title"><div><h3>مدار آزمایشی</h3><p class="muted">نمای شماتیک مفهومی مدار</p></div><span class="live-pill"><i></i> شبیه‌سازی فعال</span></div>
-  <div class="circuit-stage">
-   <svg id="circuitSvg" viewBox="0 0 640 360" role="img" aria-label="نمای شماتیک مدار الکتریکی">
-    <g id="circuitWires"></g><g id="circuitParts"></g><g id="currentArrows"></g>
-   </svg>
-  </div>
+  <label class="switch-row"><span>نمایش حرکت الکترون‌ها</span><input id="electronDirection" type="checkbox"></label>
+  <button class="reset-btn" id="resetCircuit">بازنشانی محیط کار</button>
+ </aside>
+ <div class="sim-panel circuit-editor">
+  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">قطعات را بکش؛ برای سیم‌کشی، ابزار اتصال را انتخاب کن.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
+  <div class="editor-toolbar"><button id="runCircuit" class="run-btn">▶ اجرای شبیه‌سازی</button><button id="clearWires" class="mini-tool">پاک‌کردن سیم‌ها</button><span class="zoom-label">نمای آموزشی · مدار DC</span></div>
+  <div class="circuit-stage editor-stage"><svg id="circuitSvg" viewBox="0 0 760 460" role="application" aria-label="میز تعاملی ساخت مدار"><defs><pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#6a91aa" opacity=".22"/></pattern><filter id="lampGlow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="760" height="460" fill="url(#gridDots)"/><g id="circuitWires"></g><g id="currentArrows"></g><g id="circuitParts"></g><g id="wirePreview"></g></svg></div>
+  <div class="editor-hint" id="connectionHint">راهنما: برای ساخت اتصال، دو ترمینال را به‌ترتیب لمس کن. سیم فقط وقتی به ترمینال وصل شود، اتصال الکتریکی ایجاد می‌کند.</div>
   <div class="readings">
-   <div class="reading"><span>شدت جریان</span><strong id="ampReading">0.50 <small>A</small></strong></div>
-   <div class="reading"><span>اختلاف پتانسیل</span><strong id="voltReading">6.00 <small>V</small></strong></div>
-   <div class="reading"><span>مقاومت معادل</span><strong id="ohmReading">12 <small>Ω</small></strong></div>
-   <div class="reading"><span>توان مصرفی</span><strong id="powerReading">3.00 <small>W</small></strong></div>
+   <div class="reading"><span>شدت جریان مدار</span><strong id="ampReading">— <small>A</small></strong></div>
+   <div class="reading"><span>ولتاژ منبع</span><strong id="voltReading">۶٫۰۰ <small>V</small></strong></div>
+   <div class="reading"><span>مقاومت معادل</span><strong id="ohmReading">— <small>Ω</small></strong></div>
+   <div class="reading"><span>توان مصرفی</span><strong id="powerReading">— <small>W</small></strong></div>
   </div>
-  <div class="explain-box" id="circuitExplain">با قانون اهم می‌توان شدت جریان را از تقسیم ولتاژ بر مقاومت به دست آورد: I = V ÷ R.</div>
-  <div class="added-list"><div class="list-head"><b>اجزای اضافه‌شده</b><span id="partCount">۲ جزء</span></div><div id="partsList" class="parts-list"></div></div>
+  <div class="explain-box" id="circuitExplain">ابتدا قطعات را اضافه کن و با ابزار اتصال، ترمینال‌ها را به هم وصل کن. مدار باز جریان ندارد.</div>
+  <div class="added-list"><div class="list-head"><b>قطعات و اتصالات</b><span id="partCount">۲ قطعه · ۰ سیم</span></div><div id="partsList" class="parts-list"></div></div>
  </div>
 </div>
 </section>
@@ -100,5 +106,5 @@
 </section>
 <footer class="footer page-wrap"><div class="brand"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></div><p>یاد بگیر، آزمایش کن، بفهم.</p><span>آزمایشگاه تعاملی علوم · نسخهٔ بازطراحی‌شده</span></footer>
 </main>
-<script src="./app.js?v=3" defer></script>
+<script src="./app.js?v=4" defer></script>
 </body></html>

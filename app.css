@@ -16,3 +16,21 @@ body.light{color-scheme:light;--bg:#f1f7fc;--panel:#fff;--panel2:#e8f2fa;--line:
 .draggable-part:hover .drag-handle,.draggable-part.is-dragging .drag-handle{opacity:1}
 .draggable-part.is-dragging .component-symbol{filter:drop-shadow(0 0 9px #39d5e8)}
 .wire{fill:none;stroke:#66849b;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+
+/* PhET-inspired circuit construction workbench */
+.circuit-workbench{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.circuit-tools{position:sticky;top:92px}
+.tool-heading{display:flex;align-items:center;gap:11px;margin-bottom:14px}.tool-heading h3{margin:0}.tool-heading .muted{margin:1px 0 0}
+.tool-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #39d5e855;background:#12384b;color:var(--cyan);border-radius:12px;font-size:22px}
+.tool-actions{display:grid;gap:7px}.tool-action,.mini-tool{border:1px solid var(--line);background:#102943;color:var(--muted);padding:10px 12px;border-radius:11px;text-align:right;font-size:12px;cursor:pointer}
+.tool-action.active,.tool-action:hover,.mini-tool:hover{border-color:var(--cyan);color:var(--cyan);background:#123b51}
+.editor-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.run-btn{border:0;border-radius:11px;padding:10px 16px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#061528;font-weight:900;cursor:pointer}.zoom-label{margin-inline-start:auto;color:var(--muted);font-size:11px}
+.editor-stage{background-color:#081a2b;touch-action:none}.editor-stage svg{max-height:none;min-height:250px}
+.draggable-part{cursor:grab;touch-action:none;outline:none}.draggable-part:active{cursor:grabbing}.part-hit{fill:transparent;stroke:transparent}.selected-part .part-hit{stroke:#39d5e8;stroke-dasharray:5 5;stroke-width:1.5}
+.component-symbol{stroke:var(--cyan);stroke-width:3;fill:#102b43}.component-symbol .part-caption{fill:#c4d9e8;stroke:none;font-size:12px}.component-symbol .resistor-body{fill:#b58d50;stroke:#f5d28b}.component-symbol .resistor-mark,.component-symbol .meter-mark{fill:#0a1a2c;stroke:none;font-size:17px;font-weight:900}.component-symbol .meter-body{fill:#183b55;stroke:#60d7e8}.component-symbol .lamp-glass{fill:#163d55;stroke:#53d9ec}.component-symbol .lamp-filament{stroke:#8daabc;fill:none}.component-symbol.lamp-on .lamp-glass{fill:#ffe28a;stroke:#fff1b7;filter:url(#lampGlow)}.component-symbol.lamp-on .lamp-filament{stroke:#fff5cb}
+.terminal{fill:#eaf8ff;stroke:#36d4e8;stroke-width:2;cursor:crosshair}.terminal:hover,.terminal-pending{fill:#ffd66e;stroke:#fff0b0;r:9}
+.circuit-wire{fill:none;stroke:#9cb7ca;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}.wire-delete{stroke:#ff7085;stroke-width:8}
+.editor-hint{border:1px solid #39d5e833;background:#10304788;color:#a9c7d9;padding:11px 13px;border-radius:11px;font-size:12px;margin:12px 0}
+body.light .editor-stage{background-color:#eaf4fb}body.light .tool-action,body.light .mini-tool{background:#edf5fb}
+@media(max-width:900px){.circuit-workbench{grid-template-columns:minmax(0,1fr)}.circuit-tools{position:static}.tool-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.circuit-workbench{gap:12px}.editor-toolbar{align-items:stretch}.run-btn,.mini-tool{flex:1}.zoom-label{width:100%;margin:0}.editor-stage svg{min-height:220px}.circuit-tools,.circuit-editor{padding:14px}.component-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

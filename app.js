@@ -2,79 +2,68 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const state={parts:[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}],nextId:3,voltage:6,resistance:12,length:2,flip:false,showFields:true,strength:50,experiment:"oersted",optic:"reflection",angle:40,index:1.5};
 const labels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:"V",ohmmeter:"Ω"};
-function circuit(){
- const V=state.voltage,R=state.resistance+state.length*0.15,I=V/R,P=V*I;
- $("#voltageOut").textContent=V+" V";$("#resistanceOut").textContent=R.toFixed(1)+" Ω";$("#wireOut").textContent=state.length+" m";
- $("#ampReading").innerHTML=I.toFixed(2)+' <small>A</small>';$("#voltReading").innerHTML=V.toFixed(2)+' <small>V</small>';$("#ohmReading").innerHTML=R.toFixed(1)+' <small>Ω</small>';$("#powerReading").innerHTML=P.toFixed(2)+' <small>W</small>';
- const types=state.parts.map(p=>p.type),has=t=>types.includes(t);
- $("#circuitExplain").textContent=has("ohmmeter")?"اهم‌سنج برای اندازه‌گیری مقاومت باید به قطعهٔ موردنظر و در مدارِ بدون برق متصل شود؛ نمایش اینجا آموزشی و مفهومی است.":has("voltmeter")?"ولت‌سنج اختلاف پتانسیل دو سر قطعه را اندازه می‌گیرد و به صورت موازی بسته می‌شود.":has("ammeter")?"آمپرسنج شدت جریان را اندازه می‌گیرد و در مسیر جریان به صورت سری قرار می‌گیرد.":"قطعات را با لمس و کشیدن جابه‌جا کن؛ سیم‌ها مسیر بین اجزا را دنبال می‌کنند. با بلندترشدن سیم، مقاومت آن بیشتر و جریان کمتر می‌شود. قانون اهم: I = V ÷ R.";
- const g=$("#circuitParts"),w=$("#circuitWires");g.innerHTML="";w.innerHTML="";
- const parts=state.parts;
- if(parts.length>1){
-   const points=parts.map(p=>({x:p.x||320,y:p.y||180}));
-   const route=[];
-   points.forEach((p,i)=>{
-     const next=points[(i+1)%points.length];
-     route.push("M"+(p.x+31)+" "+p.y+" L"+(next.x-31)+" "+next.y);
-   });
-   w.innerHTML=route.map(d=>'<path class="wire" d="'+d+'"/>').join("");
- }
- const shape={
- battery:'<path d="M-12 -22 V22 M8 -13 V13" stroke="#f4cc68" stroke-width="5"/>',
- lamp:'<circle r="23"/><path d="M-13 -13 L13 13 M13 -13 L-13 13"/>',
- resistor:'<rect x="-29" y="-15" width="58" height="30" rx="5"/>',
- ammeter:'<circle r="23"/>',
- voltmeter:'<circle r="23"/>',
- ohmmeter:'<circle r="23"/>'
- };
- parts.forEach(p=>{
-   const x=p.x??320,y=p.y??180;
-   g.insertAdjacentHTML("beforeend",'<g class="draggable-part" data-part-id="'+p.id+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="برای جابه‌جایی '+labels[p.type]+' را بکش"><rect class="drag-hit" x="-35" y="-35" width="70" height="70" rx="12"/><g class="component-symbol">'+shape[p.type]+'</g><text class="component-label" text-anchor="middle" y="48">'+symbols[p.type]+'</text><circle class="drag-handle" cx="25" cy="-25" r="5"/></g>');
- });
- const arrows=$("#currentArrows");arrows.innerHTML="";
- if($("#currentDirection").checked||$("#electronDirection").checked){
-   const forward=$("#currentDirection").checked;
-   arrows.innerHTML='<text x="320" y="25" fill="#f6cb68" text-anchor="middle" font-size="13">'+(forward?"جهت جریان قراردادی":"جهت حرکت الکترون‌ها")+'</text>';
- }
- $("#partsList").innerHTML=parts.map(p=>'<span class="part-chip">'+labels[p.type]+' <button data-remove="'+p.id+'" aria-label="حذف '+labels[p.type]+'">×</button></span>').join("");
- $("#partCount").textContent=parts.length+" جزء";
-}
+// Interactive circuit construction kit: explicit terminals, wires and DC network solving.
+const circuitState={parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,running:false};
+const circuitLabels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const circuitSvg=$("#circuitSvg");
-let draggingPart=null;
-function svgPoint(event){
- const point=circuitSvg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
- return point.matrixTransform(circuitSvg.getScreenCTM().inverse());
-}
-circuitSvg.addEventListener("pointerdown",event=>{
- const group=event.target.closest(".draggable-part");if(!group)return;
- const part=state.parts.find(p=>p.id===Number(group.dataset.partId));if(!part)return;
- draggingPart={part,group,pointerId:event.pointerId};
- group.classList.add("is-dragging");group.setPointerCapture(event.pointerId);
- event.preventDefault();
-});
-circuitSvg.addEventListener("pointermove",event=>{
- if(!draggingPart||draggingPart.pointerId!==event.pointerId)return;
- const point=svgPoint(event);
- draggingPart.part.x=Math.max(42,Math.min(598,point.x));
- draggingPart.part.y=Math.max(48,Math.min(312,point.y));
- draggingPart.group.setAttribute("transform","translate("+draggingPart.part.x+" "+draggingPart.part.y+")");
- const parts=state.parts,w=$("#circuitWires");w.innerHTML="";
- if(parts.length>1)parts.forEach((p,i)=>{
-   const next=parts[(i+1)%parts.length];
-   w.insertAdjacentHTML("beforeend",'<path class="wire" d="M'+((p.x??320)+31)+' '+(p.y??180)+' L'+((next.x??320)-31)+' '+(next.y??180)+'"/>');
+const terminalPositions=p=>{const a=p.rotation%180===0?[[-34,0],[34,0]]:[[0,-34],[0,34]];return a.map(([x,y])=>({x:p.x+x,y:p.y+y,key:p.id+":"+(x<0||y<0?0:1)}));};
+const partResistance=p=>p.type==="lamp"?12:p.type==="resistor"?(p.resistance||circuitState.resistance):p.type==="ammeter"?.02:p.type==="voltmeter"?1e9:p.type==="ohmmeter"?1e9:null;
+function svgElement(tag,attrs,parent){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
+function drawCircuit(){
+ const g=$("#circuitParts"),w=$("#circuitWires"),ar=$("#currentArrows");g.innerHTML="";w.innerHTML="";ar.innerHTML="";
+ circuitState.wires.forEach((wire,i)=>{const a=findTerminal(wire.a),b=findTerminal(wire.b);if(!a||!b)return;const mid=(a.x+b.x)/2;const path=svgElement("path",{d:"M"+a.x+" "+a.y+" L"+mid+" "+a.y+" L"+mid+" "+b.y+" L"+b.x+" "+b.y,class:"wire circuit-wire","data-wire":i},w);if(circuitState.tool==="delete")path.classList.add("wire-delete");});
+ circuitState.parts.forEach(p=>{
+  const group=svgElement("g",{class:"draggable-part "+(circuitState.selected===p.id?"selected-part":""),"data-part-id":p.id,transform:"translate("+p.x+" "+p.y+") rotate("+p.rotation+")",tabindex:"0",role:"button","aria-label":circuitLabels[p.type]+"؛ برای جابه‌جایی بکش"},g);
+  svgElement("rect",{x:-43,y:-42,width:86,height:84,rx:14,class:"part-hit"},group);
+  const symbol=svgElement("g",{class:"component-symbol "+(p.type==="lamp"&&circuitState.running&&circuitState.lampOn?"lamp-on":"")},group);
+  if(p.type==="battery"){svgElement("path",{d:"M-9 -23 V23 M9 -12 V12",stroke:"#f5cc69","stroke-width":5},symbol);svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent="باتری"}
+  else if(p.type==="lamp"){svgElement("circle",{r:23,class:"lamp-glass"},symbol);svgElement("path",{d:"M-13 -13 L13 13 M13 -13 L-13 13",class:"lamp-filament"},symbol);svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent="لامپ"}
+  else if(p.type==="resistor"){svgElement("rect",{x:-26,y:-13,width:52,height:26,rx:4,class:"resistor-body"},symbol);svgElement("text",{x:0,y:5,"text-anchor":"middle",class:"resistor-mark"},symbol).textContent="R";svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent=(p.resistance||circuitState.resistance)+" Ω"}
+  else{svgElement("circle",{r:22,class:"meter-body"},symbol);svgElement("text",{x:0,y:7,"text-anchor":"middle",class:"meter-mark"},symbol).textContent=p.type==="ammeter"?"A":p.type==="voltmeter"?"V":"Ω";svgElement("text",{x:0,y:39,"text-anchor":"middle",class:"part-caption"},symbol).textContent=circuitLabels[p.type]}
+  terminalPositions(p).forEach(t=>{const localX=t.x-p.x,localY=t.y-p.y;const c=svgElement("circle",{cx:localX,cy:localY,r:7,class:"terminal "+(circuitState.pendingTerminal===t.key?"terminal-pending":""),"data-terminal":t.key},group);c.setAttribute("aria-label","ترمینال اتصال")});
  });
-});
-function finishDrag(event){
- if(!draggingPart||draggingPart.pointerId!==event.pointerId)return;
- draggingPart.group.classList.remove("is-dragging");draggingPart=null;
+ $("#partCount").textContent=circuitState.parts.length+" قطعه · "+circuitState.wires.length+" سیم";
+ $("#partsList").innerHTML=circuitState.parts.map(p=>'<span class="part-chip">'+circuitLabels[p.type]+' <button data-select="'+p.id+'">انتخاب</button><button data-remove="'+p.id+'" aria-label="حذف">×</button></span>').join("");
+ $("#voltageOut").textContent=circuitState.voltage+" V";$("#resistanceOut").textContent=circuitState.resistance+" Ω";$("#wireOut").textContent=circuitState.wireResistance.toFixed(1)+" Ω";
 }
-circuitSvg.addEventListener("pointerup",finishDrag);
-circuitSvg.addEventListener("pointercancel",finishDrag);
-$$("[data-add]").forEach(b=>b.addEventListener("click",()=>{const i=state.parts.length;state.parts.push({id:state.nextId++,type:b.dataset.add,x:180+(i%3)*140,y:115+(Math.floor(i/3)%2)*130});circuit()}));
-$("#partsList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){state.parts=state.parts.filter(p=>p.id!==Number(b.dataset.remove));circuit()}});
-[["voltage","voltage"],["resistance","resistance"],["wireLength","length"]].forEach(([id,key])=>$("#"+id).addEventListener("input",e=>{state[key]=Number(e.target.value);circuit()}));
-["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",circuit));
-$("#resetCircuit").addEventListener("click",()=>{state.parts=[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}];state.nextId=3;state.voltage=6;state.resistance=12;state.length=2;$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#currentDirection").checked=true;$("#electronDirection").checked=false;circuit()});
+function findTerminal(key){const [id,index]=key.split(":").map(Number),p=circuitState.parts.find(x=>x.id===id);return p?terminalPositions(p)[index]:null}
+function connectedGroups(){const parent=new Map();const root=x=>{if(!parent.has(x))parent.set(x,x);if(parent.get(x)!==x)parent.set(x,root(parent.get(x)));return parent.get(x)};const join=(a,b)=>{const x=root(a),y=root(b);if(x!==y)parent.set(x,y)};circuitState.parts.forEach(p=>terminalPositions(p).forEach(t=>root(t.key)));circuitState.wires.forEach(w=>join(w.a,w.b));return {root}}
+function solveCircuit(){
+ const batteries=circuitState.parts.filter(p=>p.type==="battery"),loads=circuitState.parts.filter(p=>["lamp","resistor"].includes(p.type));
+ if(!circuitState.running){$("#simulationStatus").textContent="آمادهٔ ساخت";return setReadings(null)}
+ if(!batteries.length||!loads.length){$("#simulationStatus").textContent="مدار ناقص";return setReadings(null)}
+ const {root}=connectedGroups(),battery=batteries[0],bt=terminalPositions(battery),positive=root(bt[0].key),negative=root(bt[1].key);
+ const nodes=new Set();circuitState.parts.forEach(p=>{const t=terminalPositions(p);t.forEach(x=>nodes.add(root(x.key)))});
+ if(positive===negative){$("#simulationStatus").textContent="اتصال کوتاه";return setReadings(null)}
+ const unknown=[...nodes].filter(n=>n!==negative),index=new Map(unknown.map((n,i)=>[n,i])),n=unknown.length,m=1,N=n+m;
+ const A=Array.from({length:N},()=>Array(N+1).fill(0));
+ const addConductance=(a,b,g)=>{const i=index.get(a),j=index.get(b);if(i!==undefined)A[i][i]+=g;if(j!==undefined)A[j][j]+=g;if(i!==undefined&&j!==undefined){A[i][j]-=g;A[j][i]-=g}};
+ circuitState.parts.filter(p=>["lamp","resistor"].includes(p.type)).forEach(p=>{const t=terminalPositions(p),r=partResistance(p)+circuitState.wireResistance;if(root(t[0].key)!==root(t[1].key))addConductance(root(t[0].key),root(t[1].key),1/r)});
+ const sourceRow=n,pi=index.get(positive),ni=index.get(negative);if(pi!==undefined){A[pi][sourceRow]+=1;A[sourceRow][pi]+=1}if(ni!==undefined){A[ni][sourceRow]-=1;A[sourceRow][ni]-=1}A[sourceRow][N]=circuitState.voltage;
+ for(let col=0;col<N;col++){let pivot=col;for(let row=col+1;row<N;row++)if(Math.abs(A[row][col])>Math.abs(A[pivot][col]))pivot=row;if(Math.abs(A[pivot][col])<1e-10){$("#simulationStatus").textContent="مدار باز";return setReadings(null)}[A[col],A[pivot]]=[A[pivot],A[col]];const div=A[col][col];for(let k=col;k<=N;k++)A[col][k]/=div;for(let row=0;row<N;row++)if(row!==col){const f=A[row][col];for(let k=col;k<=N;k++)A[row][k]-=f*A[col][k]}}
+ const voltage=node=>node===negative?0:A[index.get(node)]?.[N]??0;
+ let totalCurrent=0,totalPower=0;loads.forEach(p=>{const t=terminalPositions(p),v=Math.abs(voltage(root(t[0].key))-voltage(root(t[1].key))),i=v/(partResistance(p)+circuitState.wireResistance);totalCurrent+=i;totalPower+=v*i;p.current=i;p.voltage=v});
+ if(totalCurrent<1e-8){$("#simulationStatus").textContent="مدار باز";return setReadings(null)}
+ circuitState.lampOn=circuitState.parts.some(p=>p.type==="lamp"&&(p.current||0)>.005);$("#simulationStatus").textContent="مدار در حال کار";setReadings({current:totalCurrent,voltage:circuitState.voltage,resistance:circuitState.voltage/totalCurrent,power:totalPower});drawCircuit();
+}
+function setReadings(v){$("#ampReading").innerHTML=(v?v.current.toFixed(3):"—")+' <small>A</small>';$("#voltReading").innerHTML=(v?v.voltage.toFixed(2):circuitState.voltage.toFixed(2))+' <small>V</small>';$("#ohmReading").innerHTML=(v?v.resistance.toFixed(2):"—")+' <small>Ω</small>';$("#powerReading").innerHTML=(v?v.power.toFixed(2):"—")+' <small>W</small>';$("#circuitExplain").textContent=v?"مدار بسته است. جریان با توجه به اختلاف پتانسیل و مقاومت معادل محاسبه شده است. لامپ‌های متصل، متناسب با جریان روشن می‌شوند.":"برای عبور جریان، باید مسیر بسته‌ای از قطب مثبت باتری، مصرف‌کننده و قطب منفی بسازی."}
+function setTool(tool){circuitState.tool=tool;["selectTool","wireTool","deleteTool"].forEach(id=>$("#"+id).classList.toggle("active",id===({select:"selectTool",wire:"wireTool",delete:"deleteTool"}[tool])));$("#editorHint").textContent=tool==="wire"?"اکنون دو ترمینال را به‌ترتیب انتخاب کن.":tool==="delete"?"برای حذف، روی قطعه یا سیم بزن.":"قطعات را با لمس نگه‌دار و جابه‌جا کن."}
+$$("[data-add]").forEach(b=>b.addEventListener("click",()=>{const type=b.dataset.add;const p={id:circuitState.nextId++,type,x:210+(circuitState.parts.length%3)*115,y:115+(Math.floor(circuitState.parts.length/3)%3)*100,rotation:0};circuitState.parts.push(p);circuitState.selected=p.id;drawCircuit();solveCircuit()}));
+$("#selectTool").addEventListener("click",()=>setTool("select"));$("#wireTool").addEventListener("click",()=>setTool("wire"));$("#deleteTool").addEventListener("click",()=>setTool("delete"));
+$("#rotatePart").addEventListener("click",()=>{const p=circuitState.parts.find(x=>x.id===circuitState.selected);if(p){p.rotation=(p.rotation+90)%180;drawCircuit();solveCircuit()}});
+$("#clearWires").addEventListener("click",()=>{circuitState.wires=[];circuitState.pendingTerminal=null;drawCircuit();solveCircuit()});
+$("#runCircuit").addEventListener("click",()=>{circuitState.running=!circuitState.running;$("#runCircuit").textContent=circuitState.running?"Ⅱ توقف شبیه‌سازی":"▶ اجرای شبیه‌سازی";solveCircuit()});
+$("#partsList").addEventListener("click",e=>{const rm=e.target.closest("[data-remove]"),sel=e.target.closest("[data-select]");if(rm){const id=Number(rm.dataset.remove);circuitState.parts=circuitState.parts.filter(p=>p.id!==id);circuitState.wires=circuitState.wires.filter(w=>!w.a.startsWith(id+":")&&!w.b.startsWith(id+":"));if(circuitState.selected===id)circuitState.selected=null;drawCircuit();solveCircuit()}if(sel){circuitState.selected=Number(sel.dataset.select);drawCircuit()}});
+let drag=null;
+function pointOnSvg(e){const p=circuitSvg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(circuitSvg.getScreenCTM().inverse())}
+circuitSvg.addEventListener("pointerdown",e=>{const term=e.target.closest("[data-terminal]");if(term){const key=term.dataset.terminal;if(circuitState.tool==="wire"){if(!circuitState.pendingTerminal){circuitState.pendingTerminal=key;$("#connectionHint").textContent="ترمینال اول انتخاب شد؛ حالا ترمینال مقصد را انتخاب کن."}else if(circuitState.pendingTerminal!==key){circuitState.wires.push({a:circuitState.pendingTerminal,b:key});circuitState.pendingTerminal=null;$("#connectionHint").textContent="اتصال ثبت شد. برای اتصال بعدی دو ترمینال دیگر را انتخاب کن."}drawCircuit();solveCircuit();e.preventDefault();return} }
+ const partGroup=e.target.closest(".draggable-part");if(!partGroup)return;const id=Number(partGroup.dataset.partId);if(circuitState.tool==="delete"){circuitState.parts=circuitState.parts.filter(p=>p.id!==id);circuitState.wires=circuitState.wires.filter(w=>!w.a.startsWith(id+":")&&!w.b.startsWith(id+":"));drawCircuit();solveCircuit();return}if(circuitState.tool!=="select")return;circuitState.selected=id;const part=circuitState.parts.find(p=>p.id===id),pt=pointOnSvg(e);drag={part,dx:pt.x-part.x,dy:pt.y-part.y};circuitSvg.setPointerCapture(e.pointerId);drawCircuit();e.preventDefault()});
+circuitSvg.addEventListener("pointermove",e=>{if(!drag)return;const pt=pointOnSvg(e);drag.part.x=Math.max(50,Math.min(710,pt.x-drag.dx));drag.part.y=Math.max(55,Math.min(405,pt.y-drag.dy));drawCircuit()});
+function endDrag(){if(drag){drag=null;solveCircuit()}}circuitSvg.addEventListener("pointerup",endDrag);circuitSvg.addEventListener("pointercancel",endDrag);
+[["voltage","voltage"],["resistance","resistance"],["wireLength","wireResistance"]].forEach(([id,key])=>$("#"+id).addEventListener("input",e=>{circuitState[key]=key==="wireResistance"?Number(e.target.value)/10:Number(e.target.value);if(key==="resistance"){const p=circuitState.parts.find(x=>x.id===circuitState.selected&&x.type==="resistor");if(p)p.resistance=circuitState.resistance}drawCircuit();solveCircuit()}));
+["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",()=>{drawCircuit()}));
+$("#resetCircuit").addEventListener("click",()=>{Object.assign(circuitState,{parts:[{id:1,type:"battery",x:150,y:210,rotation:0},{id:2,type:"lamp",x:490,y:210,rotation:0}],wires:[],nextId:3,voltage:6,resistance:12,wireResistance:.2,tool:"select",selected:null,pendingTerminal:null,running:false});$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#runCircuit").textContent="▶ اجرای شبیه‌سازی";setTool("select");drawCircuit();solveCircuit()});
+drawCircuit();setReadings(null);
 function magnet(){
  const flip=$("#flipPoles").checked,show=$("#fieldLines").checked,group=$("#fieldPaths");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";const poleRects=$("#magnetStage").querySelectorAll("rect");poleRects[0].setAttribute("fill",flip?"#477fd5":"#ef6578");poleRects[1].setAttribute("fill",flip?"#ef6578":"#477fd5");$("#magStrengthOut").textContent=state.strength+"٪";
  group.innerHTML="";if(show){for(let i=0;i<5;i++){const y=55+i*48,offset=i*12;group.insertAdjacentHTML("beforeend",'<path class="field-path" d="M'+(190-offset)+' '+y+' C '+(100-offset)+' '+(y-80)+' 520 '+(y-80)+' '+(430+offset)+' '+y+'"/><path class="field-path" d="M'+(430+offset)+' '+y+' C 520 '+(y+80)+' '+(100-offset)+' '+(y+80)+' '+(190-offset)+' '+y+'"/>')}}}

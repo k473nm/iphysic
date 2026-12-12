@@ -55,4 +55,59 @@ $("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("lig
 if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☾"}
 $("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
 circuit();magnet();drawOptics();showExperiment("oersted");
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      const registration = await navigator.serviceWorker.register("./sw.js?v=3", {
+        updateViaCache: "none"
+      });
+
+      await registration.update();
+
+      const showUpdateNotice = () => {
+        if (document.getElementById("appUpdateNotice")) return;
+
+        const notice = document.createElement("div");
+        notice.id = "appUpdateNotice";
+        notice.dir = "rtl";
+        notice.innerHTML = '<span>نسخهٔ جدید iPhysic آماده است.</span><button type="button">بارگذاری نسخهٔ جدید</button>';
+        Object.assign(notice.style, {
+          position: "fixed", zIndex: "9999", insetInline: "14px",
+          bottom: "18px", display: "flex", alignItems: "center",
+          justifyContent: "space-between", gap: "12px", flexWrap: "wrap",
+          padding: "13px 16px", borderRadius: "15px",
+          background: "#123149", color: "#f4fbff",
+          border: "1px solid #39d5e8", boxShadow: "0 12px 35px #0007",
+          font: "600 13px Vazirmatn, sans-serif"
+        });
+
+        const button = notice.querySelector("button");
+        Object.assign(button.style, {
+          border: "0", borderRadius: "9px", padding: "9px 13px",
+          background: "linear-gradient(100deg,#39d5e8,#4b9dff)",
+          color: "#061528", font: "700 12px Vazirmatn, sans-serif"
+        });
+        button.addEventListener("click", () => window.location.reload());
+        document.body.appendChild(notice);
+      };
+
+      if (hadController && registration.waiting) showUpdateNotice();
+
+      registration.addEventListener("updatefound", () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "installed" && hadController) showUpdateNotice();
+        });
+      });
+
+      window.addEventListener("focus", () => registration.update());
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") registration.update();
+      });
+    } catch (error) {
+      console.error("iPhysic update check failed:", error);
+    }
+  });
+}

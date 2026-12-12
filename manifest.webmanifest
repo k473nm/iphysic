@@ -1,1 +1,20 @@
-{"name":"iPhysic | آزمایشگاه تعاملی علوم","short_name":"iPhysic","lang":"fa","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#071426","theme_color":"#071426","description":"آزمایشگاه تعاملی مدار الکتریکی، مغناطیس و نور","icons":[{"src":"./assets/images/atom.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "iPhysic | آزمایشگاه تعاملی علوم",
+  "short_name": "iPhysic",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "آزمایشگاه‌های تعاملی مدار الکتریکی، مغناطیس، نور، مکانیک و ترمودینامیک",
+  "icons": [
+    {
+      "src": "./assets/images/atom.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

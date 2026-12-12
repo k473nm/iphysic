@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={parts:[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}],nextId:3,voltage:6,resistance:12,length:2,flip:false,showFields:true,strength:50,experiment:"oersted",optic:"reflection",angle:40,index:1.5};
+const state={parts:[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}],nextId:3,voltage:6,resistance:12,length:2,flip:false,showFields:true,strength:50,experiment:"oersted",optic:"reflection",angle:40,index:1.5,index1:1};
 const labels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:"V",ohmmeter:"Ω"};
 // Interactive circuit construction kit: explicit terminals, wires and DC network solving.
@@ -125,76 +125,25 @@ prism:["منشور","نور سفید در منشور به دلیل تفاوت م
 lens:["عدسی همگرا","پرتوهای موازی محور اصلی پس از عبور از عدسی همگرا در نقطهٔ کانونی به هم می‌رسند."],
 dispersion:["طیف نور سفید","نور سفید ترکیبی از رنگ‌های طیف مرئی است؛ قرمز کمتر و بنفش بیشتر از بسیاری از رنگ‌های دیگر در شیشه می‌شکند."]};
 function drawOptics(){
- const a=state.angle*Math.PI/180,rad=state.index;$("#angleOut").textContent=state.angle+"°";$("#refractiveOut").textContent=rad.toFixed(2);$("#opticTitle").textContent=opticData[state.optic][0];$("#opticSubtitle").textContent=state.optic==="reflection"?"زاویه تابش و بازتاب را مقایسه کن.":"پارامترهای آزمایش را تغییر بده.";
+ const a=state.angle*Math.PI/180,n1=state.index1,n2=state.index;
+ const sinR=n1*Math.sin(a)/n2;
+ const totalInternal=sinR>1;
+ const r=totalInternal?null:Math.asin(Math.max(-1,Math.min(1,sinR)));
+ $("#angleOut").textContent=state.angle+"°";
+ $("#refractiveOut").textContent=n2.toFixed(2);
+ if($("#refractive1Out"))$("#refractive1Out").textContent=n1.toFixed(2);
+ $("#opticTitle").textContent=opticData[state.optic][0];
+ $("#opticSubtitle").textContent=state.optic==="reflection"?"زاویه تابش و بازتاب را مقایسه کن.":state.optic==="refraction"?"زاویه تابش و ضریب شکست هر دو محیط را تغییر بده.":"پارامترهای آزمایش را تغییر بده.";
  const g=$("#opticDrawing");let html='<line class="surface" x1="30" y1="180" x2="610" y2="180"/><line class="normal" x1="320" y1="25" x2="320" y2="335"/>';
  if(state.optic==="reflection"){const dx=125*Math.sin(a),dy=125*Math.cos(a);html+='<path class="ray" d="M'+(320-dx)+' '+(180-dy)+' L320 180 L'+(320+dx)+' '+(180-dy)+'"/><text class="ray-label" x="80" y="70">پرتو تابش</text><text class="ray-label" x="440" y="70">پرتو بازتاب</text>'}
- else if(state.optic==="refraction"){const r=Math.asin(Math.min(.99,Math.sin(a)/rad)),dx=125*Math.sin(a),dy=125*Math.cos(a),rx=125*Math.sin(r),ry=125*Math.cos(r);html+='<rect x="0" y="181" width="640" height="179" fill="#2a91b933"/><path class="ray" d="M'+(320-dx)+' '+(180-dy)+' L320 180 L'+(320+rx)+' '+(180+ry)+'"/><text class="ray-label" x="40" y="45">هوا</text><text class="ray-label" x="40" y="225">محیط شفاف</text>'}
+ else if(state.optic==="refraction"){const dx=125*Math.sin(a),dy=125*Math.cos(a);html+='<rect x="0" y="181" width="640" height="179" fill="#2a91b933"/><path class="ray" d="M'+(320-dx)+' '+(180-dy)+' L320 180"/>';
+ if(totalInternal){html+='<path class="ray" d="M320 180 L'+(320+dx)+' '+(180-dy)+'" stroke="#f6bd60"/><text class="ray-label" x="40" y="225">بازتاب کلی داخلی</text>'}
+ else{const rx=125*Math.sin(r),ry=125*Math.cos(r);html+='<path class="ray" d="M320 180 L'+(320+rx)+' '+(180+ry)+'"/><text class="ray-label" x="40" y="45">محیط اول · n₁='+n1.toFixed(2)+'</text><text class="ray-label" x="40" y="225">محیط دوم · n₂='+n2.toFixed(2)+'</text><text class="ray-label" x="430" y="290">زاویه شکست '+(r*180/Math.PI).toFixed(1)+'°</text>'}}
  else if(state.optic==="prism"||state.optic==="dispersion"){html+='<path d="M230 75 L420 180 L230 285 Z" fill="#58d8e833" stroke="#5ad9e8" stroke-width="3"/><path class="ray" d="M30 180 H230"/>';["#f35c65","#f6a64e","#f4e36b","#52d68b","#4ca9ee","#9a83ff"].forEach((c,i)=>html+='<path d="M420 180 L610 '+(95+i*34)+'" stroke="'+c+'" stroke-width="4" fill="none"/>')}
  else{html+='<path d="M300 75 Q360 180 300 285 Q260 180 300 75Z" fill="#52d9e833" stroke="#52d9e8" stroke-width="3"/>';for(let i=-2;i<=2;i++){html+='<path d="M25 '+(180+i*28)+' H300 Q440 '+(180+i*6)+' 610 '+(180+i*3)+'" stroke="#f5d16b" stroke-width="3" fill="none"/>'}}
- g.innerHTML=html;$("#opticExplain").textContent=opticData[state.optic][1]+(state.optic==="reflection"?" در این تنظیم، هر دو زاویه "+state.angle+" درجه‌اند.":"");
-}
-$$("[data-optic]").forEach(b=>b.addEventListener("click",()=>{state.optic=b.dataset.optic;$$("[data-optic]").forEach(x=>x.classList.toggle("active",x===b));drawOptics()}));
-$("#angle").addEventListener("input",e=>{state.angle=Number(e.target.value);drawOptics()});$("[data-angle]").forEach(b=>b.addEventListener("click",()=>{state.angle=Number(b.dataset.angle);$("#angle").value=state.angle;drawOptics()}));$("#refractive").addEventListener("input",e=>{state.index=Number(e.target.value);drawOptics()});
-}
-$("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("#themeBtn").textContent=document.body.classList.contains("light")?"☾":"☼";localStorage.setItem("iphysic-theme",document.body.classList.contains("light")?"light":"dark")});
-if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☾"}
-$("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));
-
-if ("serviceWorker" in navigator) {
-  let appRegistration;
-  let reloadingForUpdate = false;
-  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
-
-  function showUpdateNotice() {
-    if (document.getElementById("appUpdateNotice")) return;
-    const notice = document.createElement("div");
-    notice.id = "appUpdateNotice";
-    notice.dir = "rtl";
-    notice.innerHTML = '<span><strong>نسخهٔ جدید iPhysic آماده است.</strong><small>برای دریافت تغییرات، برنامه را تازه‌سازی کن.</small></span><button type="button">به‌روزرسانی</button>';
-    Object.assign(notice.style, {
-      position:"fixed",zIndex:"9999",insetInline:"14px",bottom:"18px",
-      display:"flex",alignItems:"center",justifyContent:"space-between",
-      gap:"12px",flexWrap:"wrap",padding:"13px 16px",borderRadius:"15px",
-      background:"#123149",color:"#f4fbff",border:"1px solid #39d5e8",
-      boxShadow:"0 12px 35px #0007",font:"600 13px Vazirmatn,sans-serif"
-    });
-    const button=notice.querySelector("button");
-    Object.assign(button.style,{border:"0",borderRadius:"9px",padding:"9px 13px",background:"linear-gradient(100deg,#39d5e8,#4b9dff)",color:"#061528",font:"700 12px Vazirmatn,sans-serif"});
-    notice.querySelector("small").style.cssText="display:block;color:#b8d2e3;font-size:11px;margin-top:3px";
-    button.addEventListener("click",()=>{
-      if(appRegistration?.waiting) appRegistration.waiting.postMessage({type:"SKIP_WAITING"});
-      else window.location.reload();
-    });
-    document.body.appendChild(notice);
-  }
-
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(reloadingForUpdate)return;
-    reloadingForUpdate=true;
-    window.location.reload();
-  });
-
-  window.addEventListener("load",async()=>{
-    try{
-      appRegistration=await navigator.serviceWorker.register("./sw.js?v=7",{updateViaCache:"none"});
-      const check=async()=>{
-        await appRegistration.update();
-        if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
-      };
-      if(appRegistration.waiting && navigator.serviceWorker.controller) showUpdateNotice();
-      appRegistration.addEventListener("updatefound",()=>{
-        const worker=appRegistration.installing;
-        if(!worker)return;
-        worker.addEventListener("statechange",()=>{
-          if(worker.state==="installed" && navigator.serviceWorker.controller) showUpdateNotice();
-        });
-      });
-      if(isStandalone) await check();
-      window.addEventListener("focus",()=>check().catch(()=>{}));
-      document.addEventListener("visibilitychange",()=>{
-        if(document.visibilityState==="visible")check().catch(()=>{});
-      });
-    }catch(error){console.error("iPhysic update check failed:",error);}
-  });
+ g.innerHTML=html;
+ if(state.optic==="refraction"){
+   const detail=totalInternal?"زاویهٔ بحرانی برای این دو محیط رد شده است؛ پرتو به محیط دوم وارد نمی‌شود و بازتاب کلی داخلی رخ می‌دهد.":"زاویهٔ شکست برابر "+(r*180/Math.PI).toFixed(1)+" درجه است. با تغییر زاویهٔ تابش یا ضریب شکست هر محیط، مسیر پرتو تغییر می‌کند.";
+   $("#opticExplain").textContent="قانون اسنل: n₁ sin(θ₁) = n₂ sin(θ₂). "+detail;
+ }else $("#opticExplain").textContent=opticData[state.optic][1]+(state.optic==="reflection"?" در این تنظیم، هر دو زاویه "+state.angle+" درجه‌اند.":"");
 }

@@ -95,3 +95,5 @@ body.light .editor-stage{background-color:#eaf4fb}body.light .tool-action,body.l
   color:#ffe2e8;
 }
 .part-chip button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.refraction-controls{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.control-hint{font-size:11px;line-height:1.9;color:var(--muted);margin:10px 0 0}.refraction-controls input[type=range]{margin-bottom:5px}

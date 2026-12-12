@@ -129,7 +129,7 @@ function drawOptics(){
  g.innerHTML=html;$("#opticExplain").textContent=opticData[state.optic][1]+(state.optic==="reflection"?" در این تنظیم، هر دو زاویه "+state.angle+" درجه‌اند.":"");
 }
 $$("[data-optic]").forEach(b=>b.addEventListener("click",()=>{state.optic=b.dataset.optic;$$("[data-optic]").forEach(x=>x.classList.toggle("active",x===b));drawOptics()}));
-$("#angle").addEventListener("input",e=>{state.angle=Number(e.target.value);drawOptics()});$("#refractive").addEventListener("input",e=>{state.index=Number(e.target.value);drawOptics()});
+$("#angle").addEventListener("input",e=>{state.angle=Number(e.target.value);drawOptics()});$("[data-angle]").forEach(b=>b.addEventListener("click",()=>{state.angle=Number(b.dataset.angle);$("#angle").value=state.angle;drawOptics()}));$("#refractive").addEventListener("input",e=>{state.index=Number(e.target.value);drawOptics()});
 $("#themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");$("#themeBtn").textContent=document.body.classList.contains("light")?"☾":"☼";localStorage.setItem("iphysic-theme",document.body.classList.contains("light")?"light":"dark")});
 if(localStorage.getItem("iphysic-theme")==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☾"}
 $("#menuBtn").addEventListener("click",()=>$("#mainNav").classList.toggle("open"));$$(".main-nav a").forEach(a=>a.addEventListener("click",()=>$("#mainNav").classList.remove("open")));

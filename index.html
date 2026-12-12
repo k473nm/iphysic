@@ -7,7 +7,7 @@
 <meta name="description" content="آزمایشگاه تعاملی علوم؛ مدار الکتریکی، مغناطیس و نور">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./app.css?v=5">
+<link rel="stylesheet" href="./app.css?v=6">
 <title>iPhysic | آزمایشگاه تعاملی علوم</title>
 </head>
 <body>
@@ -82,7 +82,7 @@
 <div class="section-head"><div><span class="eyebrow">03 / LIGHT & OPTICS</span><h2>کارگاه نور و اپتیک</h2><p>مسیر پرتوهای نور را تغییر بده و پدیده‌های نوری را بررسی کن.</p></div><span class="section-symbol">◉</span></div>
 <div class="optics-layout">
  <div class="control-panel"><h3>تنظیم آزمایش</h3><div class="experiment-tabs vertical-tabs"><button class="tab active" data-optic="reflection">بازتاب نور</button><button class="tab" data-optic="refraction">شکست نور</button><button class="tab" data-optic="prism">تجزیه نور</button><button class="tab" data-optic="lens">عدسی همگرا</button><button class="tab" data-optic="dispersion">طیف نور سفید</button></div>
- <label class="field-label" for="angle">زاویه تابش <output id="angleOut">۴۰°</output></label><input id="angle" type="range" min="5" max="80" value="40">
+ <label class="field-label" for="angle">زاویه تابش <output id="angleOut">۴۰°</output></label><input id="angle" type="range" min="5" max="80" value="40"><div class="angle-presets"><button type="button" data-angle="30">۳۰°</button><button type="button" data-angle="45">۴۵°</button><button type="button" data-angle="60">۶۰°</button></div>
  <label class="field-label" for="refractive">ضریب شکست محیط دوم <output id="refractiveOut">۱٫۵۰</output></label><input id="refractive" type="range" min="1.1" max="2.2" step=".05" value="1.5">
  </div>
  <div class="sim-panel"><div class="sim-title"><div><h3 id="opticTitle">بازتاب نور</h3><p class="muted" id="opticSubtitle">زاویه تابش و بازتاب را مقایسه کن.</p></div></div>
@@ -93,5 +93,5 @@
 </section>
 <footer class="footer page-wrap"><div class="brand"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></div><p>یاد بگیر، آزمایش کن، بفهم.</p><span>آزمایشگاه تعاملی علوم · نسخهٔ بازطراحی‌شده</span></footer>
 </main>
-<script src="./app.js?v=5" defer></script>
+<script src="./app.js?v=6" defer></script>
 </body></html>

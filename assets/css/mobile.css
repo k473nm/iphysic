@@ -448,3 +448,51 @@
     gap: 6px;
   }
 }
+
+/* Final mobile containment pass: prevent intrinsic content from widening the viewport. */
+@media screen and (max-width: 760px), screen and (pointer: coarse) {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  body { overflow-x: hidden !important; }
+  img, svg, video, canvas, iframe { max-width: 100% !important; }
+  button, a, input, select, textarea { max-width: 100%; }
+  main, header, footer, section, article, nav, .wrap, .section,
+  .hero, .stats, .sim-section, .sim-layout, .sim-panel,
+  .lab-grid, .lab-card, .lab-content, .learning, .learning > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .wrap, .hero.wrap, .stats.wrap, .section.wrap, .learning.wrap {
+    width: calc(100% - 32px) !important;
+    margin-inline: auto !important;
+  }
+  .header {
+    width: 100% !important;
+    padding-inline: 12px !important;
+    grid-template-columns: minmax(0, 1fr) 40px 40px !important;
+  }
+  .hero, .learning, .sim-layout, .lab-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .hero-copy, .hero-visual, .sim-panel, .sim-view,
+  .sim-controls, .lab-card, .lab-content { min-width: 0 !important; }
+  .hero-visual { transform: none !important; }
+  .lab-card { grid-template-columns: minmax(0, 1fr) !important; }
+  .sim-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .sim-tab { min-width: 0 !important; overflow-wrap: anywhere; }
+  .sim-view { width: 100% !important; overflow: hidden !important; }
+  .sim-view svg { width: 100% !important; height: auto !important; }
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .footer-main, .footer-bottom { min-width: 0 !important; flex-wrap: wrap !important; }
+}
+@media screen and (max-width: 420px) {
+  .wrap, .hero.wrap, .stats.wrap, .section.wrap, .learning.wrap {
+    width: calc(100% - 24px) !important;
+  }
+  .hero h1 { font-size: clamp(27px, 8.5vw, 35px) !important; }
+  .hero-actions { display: grid !important; grid-template-columns: 1fr !important; }
+  .hero-actions .btn { width: 100% !important; }
+  .section-head { flex-wrap: wrap !important; }
+  .sim-tabs { gap: 4px !important; }
+  .sim-panel { padding: 10px !important; }
+}

@@ -268,13 +268,19 @@
     overflow: hidden;
   }
 
-  .sim-view > div,
+  .sim-view > div:not(.hidden),
   .sim-view svg {
     display: block;
     width: 100%;
     max-width: 100%;
     min-width: 0;
     height: auto;
+  }
+
+  /* Keep inactive simulator views hidden; the generic mobile display rule
+     must never override the .hidden utility class. */
+  .sim-view > div.hidden {
+    display: none !important;
   }
 
   .magnet-stage { width: 100%; min-width: 0; overflow: hidden; }

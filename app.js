@@ -1,28 +1,80 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={parts:[{id:1,type:"battery"},{id:2,type:"lamp"}],nextId:3,voltage:6,resistance:12,length:2,flip:false,showFields:true,strength:50,experiment:"oersted",optic:"reflection",angle:40,index:1.5};
+const state={parts:[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}],nextId:3,voltage:6,resistance:12,length:2,flip:false,showFields:true,strength:50,experiment:"oersted",optic:"reflection",angle:40,index:1.5};
 const labels={battery:"باتری",lamp:"لامپ",resistor:"مقاومت",ammeter:"آمپرسنج",voltmeter:"ولت‌سنج",ohmmeter:"اهم‌سنج"};
 const symbols={battery:"＋ −",lamp:"⊗",resistor:"Ω",ammeter:"A",voltmeter:"V",ohmmeter:"Ω"};
 function circuit(){
  const V=state.voltage,R=state.resistance+state.length*0.15,I=V/R,P=V*I;
  $("#voltageOut").textContent=V+" V";$("#resistanceOut").textContent=R.toFixed(1)+" Ω";$("#wireOut").textContent=state.length+" m";
- $("#ampReading").innerHTML=I.toFixed(2)+' <small>A</small>';$("#voltReading").innerHTML=V.toFixed(2)+' <small>V</small>';$("#ohmReading").innerHTML=R+' <small>Ω</small>';$("#powerReading").innerHTML=P.toFixed(2)+' <small>W</small>';
+ $("#ampReading").innerHTML=I.toFixed(2)+' <small>A</small>';$("#voltReading").innerHTML=V.toFixed(2)+' <small>V</small>';$("#ohmReading").innerHTML=R.toFixed(1)+' <small>Ω</small>';$("#powerReading").innerHTML=P.toFixed(2)+' <small>W</small>';
  const types=state.parts.map(p=>p.type),has=t=>types.includes(t);
- $("#circuitExplain").textContent=has("ohmmeter")?"اهم‌سنج برای اندازه‌گیری مقاومت باید به قطعهٔ موردنظر و در مدارِ بدون برق متصل شود؛ نمایش اینجا آموزشی و مفهومی است.":has("voltmeter")?"ولت‌سنج اختلاف پتانسیل دو سر قطعه را اندازه می‌گیرد و به صورت موازی بسته می‌شود.":has("ammeter")?"آمپرسنج شدت جریان را اندازه می‌گیرد و در مسیر جریان به صورت سری قرار می‌گیرد.": "مقاومت کل در این مدل از مقاومت قطعه به‌علاوه سهم ساده‌شدهٔ سیم به دست می‌آید؛ با بلندترشدن سیم، مقاومت آن بیشتر و جریان کمتر می‌شود. قانون اهم: I = V ÷ R.";
- const g=$("#circuitParts");g.innerHTML="";
- const pos={battery:[120,85],ammeter:[320,85],voltmeter:[520,180],lamp:[320,275],resistor:[120,180],ohmmeter:[420,180]};
- const selected=state.parts;
- selected.forEach((p,i)=>{const [x,y]=pos[p.type]||[120+(i%3)*200,85+Math.floor(i/3)*90];let shape=p.type==="battery"?'<path d="M-12 -22 V22 M8 -13 V13" stroke="#f4cc68" stroke-width="5"/>':p.type==="lamp"?'<circle r="23"/><path d="M-13 -13 L13 13 M13 -13 L-13 13"/>':p.type==="resistor"?'<rect x="-29" y="-15" width="58" height="30" rx="5"/>':'<circle r="25"/>';
- g.insertAdjacentHTML("beforeend",'<g transform="translate('+x+' '+y+')"><g class="component-symbol">'+shape+'</g><text class="component-label" text-anchor="middle" y="48">'+symbols[p.type]+'</text></g>');});
+ $("#circuitExplain").textContent=has("ohmmeter")?"اهم‌سنج برای اندازه‌گیری مقاومت باید به قطعهٔ موردنظر و در مدارِ بدون برق متصل شود؛ نمایش اینجا آموزشی و مفهومی است.":has("voltmeter")?"ولت‌سنج اختلاف پتانسیل دو سر قطعه را اندازه می‌گیرد و به صورت موازی بسته می‌شود.":has("ammeter")?"آمپرسنج شدت جریان را اندازه می‌گیرد و در مسیر جریان به صورت سری قرار می‌گیرد.":"قطعات را با لمس و کشیدن جابه‌جا کن؛ سیم‌ها مسیر بین اجزا را دنبال می‌کنند. با بلندترشدن سیم، مقاومت آن بیشتر و جریان کمتر می‌شود. قانون اهم: I = V ÷ R.";
+ const g=$("#circuitParts"),w=$("#circuitWires");g.innerHTML="";w.innerHTML="";
+ const parts=state.parts;
+ if(parts.length>1){
+   const points=parts.map(p=>({x:p.x||320,y:p.y||180}));
+   const route=[];
+   points.forEach((p,i)=>{
+     const next=points[(i+1)%points.length];
+     route.push("M"+(p.x+31)+" "+p.y+" L"+(next.x-31)+" "+next.y);
+   });
+   w.innerHTML=route.map(d=>'<path class="wire" d="'+d+'"/>').join("");
+ }
+ const shape={
+ battery:'<path d="M-12 -22 V22 M8 -13 V13" stroke="#f4cc68" stroke-width="5"/>',
+ lamp:'<circle r="23"/><path d="M-13 -13 L13 13 M13 -13 L-13 13"/>',
+ resistor:'<rect x="-29" y="-15" width="58" height="30" rx="5"/>',
+ ammeter:'<circle r="23"/>',
+ voltmeter:'<circle r="23"/>',
+ ohmmeter:'<circle r="23"/>'
+ };
+ parts.forEach(p=>{
+   const x=p.x??320,y=p.y??180;
+   g.insertAdjacentHTML("beforeend",'<g class="draggable-part" data-part-id="'+p.id+'" transform="translate('+x+' '+y+')" tabindex="0" role="button" aria-label="برای جابه‌جایی '+labels[p.type]+' را بکش"><rect class="drag-hit" x="-35" y="-35" width="70" height="70" rx="12"/><g class="component-symbol">'+shape[p.type]+'</g><text class="component-label" text-anchor="middle" y="48">'+symbols[p.type]+'</text><circle class="drag-handle" cx="25" cy="-25" r="5"/></g>');
+ });
  const arrows=$("#currentArrows");arrows.innerHTML="";
- if($("#currentDirection").checked||$("#electronDirection").checked){const forward=$("#currentDirection").checked;const d=forward?"M180 85 l22 0 m-8 -8 l8 8 -8 8 M430 275 l-22 0 m8 -8 l-8 8 8 8":"M220 85 l-22 0 m8 -8 l-8 8 8 8";arrows.innerHTML='<path class="current-arrow" d="'+d+'"/><text x="320" y="35" fill="#f6cb68" text-anchor="middle" font-size="13">'+(forward?"جهت جریان قراردادی":"جهت حرکت الکترون‌ها")+'</text>';}
- $("#partsList").innerHTML=selected.map(p=>'<span class="part-chip">'+labels[p.type]+' <button data-remove="'+p.id+'" aria-label="حذف '+labels[p.type]+'">×</button></span>').join("");
- $("#partCount").textContent=selected.length+" جزء";
+ if($("#currentDirection").checked||$("#electronDirection").checked){
+   const forward=$("#currentDirection").checked;
+   arrows.innerHTML='<text x="320" y="25" fill="#f6cb68" text-anchor="middle" font-size="13">'+(forward?"جهت جریان قراردادی":"جهت حرکت الکترون‌ها")+'</text>';
+ }
+ $("#partsList").innerHTML=parts.map(p=>'<span class="part-chip">'+labels[p.type]+' <button data-remove="'+p.id+'" aria-label="حذف '+labels[p.type]+'">×</button></span>').join("");
+ $("#partCount").textContent=parts.length+" جزء";
 }
-$$("[data-add]").forEach(b=>b.addEventListener("click",()=>{state.parts.push({id:state.nextId++,type:b.dataset.add});circuit()}));
+const circuitSvg=$("#circuitSvg");
+let draggingPart=null;
+function svgPoint(event){
+ const point=circuitSvg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+ return point.matrixTransform(circuitSvg.getScreenCTM().inverse());
+}
+circuitSvg.addEventListener("pointerdown",event=>{
+ const group=event.target.closest(".draggable-part");if(!group)return;
+ const part=state.parts.find(p=>p.id===Number(group.dataset.partId));if(!part)return;
+ draggingPart={part,group,pointerId:event.pointerId};
+ group.classList.add("is-dragging");group.setPointerCapture(event.pointerId);
+ event.preventDefault();
+});
+circuitSvg.addEventListener("pointermove",event=>{
+ if(!draggingPart||draggingPart.pointerId!==event.pointerId)return;
+ const point=svgPoint(event);
+ draggingPart.part.x=Math.max(42,Math.min(598,point.x));
+ draggingPart.part.y=Math.max(48,Math.min(312,point.y));
+ draggingPart.group.setAttribute("transform","translate("+draggingPart.part.x+" "+draggingPart.part.y+")");
+ const parts=state.parts,w=$("#circuitWires");w.innerHTML="";
+ if(parts.length>1)parts.forEach((p,i)=>{
+   const next=parts[(i+1)%parts.length];
+   w.insertAdjacentHTML("beforeend",'<path class="wire" d="M'+((p.x??320)+31)+' '+(p.y??180)+' L'+((next.x??320)-31)+' '+(next.y??180)+'"/>');
+ });
+});
+function finishDrag(event){
+ if(!draggingPart||draggingPart.pointerId!==event.pointerId)return;
+ draggingPart.group.classList.remove("is-dragging");draggingPart=null;
+}
+circuitSvg.addEventListener("pointerup",finishDrag);
+circuitSvg.addEventListener("pointercancel",finishDrag);
+$$("[data-add]").forEach(b=>b.addEventListener("click",()=>{const i=state.parts.length;state.parts.push({id:state.nextId++,type:b.dataset.add,x:180+(i%3)*140,y:115+(Math.floor(i/3)%2)*130});circuit()}));
 $("#partsList").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(b){state.parts=state.parts.filter(p=>p.id!==Number(b.dataset.remove));circuit()}});
 [["voltage","voltage"],["resistance","resistance"],["wireLength","length"]].forEach(([id,key])=>$("#"+id).addEventListener("input",e=>{state[key]=Number(e.target.value);circuit()}));
 ["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",circuit));
-$("#resetCircuit").addEventListener("click",()=>{state.parts=[{id:1,type:"battery"},{id:2,type:"lamp"}];state.nextId=3;state.voltage=6;state.resistance=12;state.length=2;$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#currentDirection").checked=true;$("#electronDirection").checked=false;circuit()});
+$("#resetCircuit").addEventListener("click",()=>{state.parts=[{id:1,type:"battery",x:120,y:85},{id:2,type:"lamp",x:320,y:275}];state.nextId=3;state.voltage=6;state.resistance=12;state.length=2;$("#voltage").value=6;$("#resistance").value=12;$("#wireLength").value=2;$("#currentDirection").checked=true;$("#electronDirection").checked=false;circuit()});
 function magnet(){
  const flip=$("#flipPoles").checked,show=$("#fieldLines").checked,group=$("#fieldPaths");$("#northText").textContent=flip?"S":"N";$("#southText").textContent=flip?"N":"S";const poleRects=$("#magnetStage").querySelectorAll("rect");poleRects[0].setAttribute("fill",flip?"#477fd5":"#ef6578");poleRects[1].setAttribute("fill",flip?"#ef6578":"#477fd5");$("#magStrengthOut").textContent=state.strength+"٪";
  group.innerHTML="";if(show){for(let i=0;i<5;i++){const y=55+i*48,offset=i*12;group.insertAdjacentHTML("beforeend",'<path class="field-path" d="M'+(190-offset)+' '+y+' C '+(100-offset)+' '+(y-80)+' 520 '+(y-80)+' '+(430+offset)+' '+y+'"/><path class="field-path" d="M'+(430+offset)+' '+y+' C 520 '+(y+80)+' '+(100-offset)+' '+(y+80)+' '+(190-offset)+' '+y+'"/>')}}}

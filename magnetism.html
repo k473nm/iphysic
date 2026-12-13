@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080b1b"><meta name="description" content="میدان‌ها و آزمایش‌های مشهور مغناطیسی را با ابزارهای تعاملی کاوش کن."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml"><link rel="stylesheet" href="./app.css?v=15"><title>آزمایشگاه مغناطیس | iPhysic</title></head><body class="lab-page"><header class="topbar"><a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a><nav class="main-nav" id="mainNav"><a  href="./index.html">خانه</a><a  href="./circuit.html">الکتریسیته</a><a class="active" href="./magnetism.html?v=2">مغناطیس</a><a  href="./optics.html">نور و اپتیک</a><a href="./mechanics.html">مکانیک و حرکت</a><a href="./thermodynamics.html">گرما و ترمودینامیک</a></nav><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button></div></header><main class="lab-main"><section class="lab-page-intro page-wrap"><a class="back-link" href="./index.html">← بازگشت به مرکز آزمایشگاه‌ها</a><span class="eyebrow">iPHYSIC / INTERACTIVE LAB</span><h1>آزمایشگاه مغناطیس</h1><p>میدان‌ها و آزمایش‌های مشهور مغناطیسی را با ابزارهای تعاملی کاوش کن.</p></section><section class="lab-section page-wrap" id="magnetism">
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#080b1b"><meta name="description" content="میدان‌ها و آزمایش‌های مشهور مغناطیسی را با ابزارهای تعاملی کاوش کن."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml"><link rel="stylesheet" href="./app.css?v=16"><title>آزمایشگاه مغناطیس | iPhysic</title></head><body class="lab-page"><header class="topbar"><a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a><nav class="main-nav" id="mainNav"><a  href="./index.html">خانه</a><a  href="./circuit.html">الکتریسیته</a><a class="active" href="./magnetism.html?v=3">مغناطیس</a><a  href="./optics.html">نور و اپتیک</a><a href="./mechanics.html">مکانیک و حرکت</a><a href="./thermodynamics.html">گرما و ترمودینامیک</a></nav><div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button><button class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button></div></header><main class="lab-main"><section class="lab-page-intro page-wrap"><a class="back-link" href="./index.html">← بازگشت به مرکز آزمایشگاه‌ها</a><span class="eyebrow">iPHYSIC / INTERACTIVE LAB</span><h1>آزمایشگاه مغناطیس</h1><p>میدان‌ها و آزمایش‌های مشهور مغناطیسی را با ابزارهای تعاملی کاوش کن.</p></section><section class="lab-section page-wrap" id="magnetism">
 <div class="section-head"><div><span class="eyebrow">02 / MAGNETISM STUDIO</span><h2>استودیوی تعاملی مغناطیس</h2><p>آهن‌ربا را جابه‌جا کن، قطب‌نما را حرکت بده و آزمایش‌های مشهور را خودت انجام بده.</p></div><span class="section-symbol">N·S</span></div>
 <div class="magnet-workbench"><aside class="control-panel magnet-controls"><h3>کنترل آزمایش</h3><p class="muted">آزمایش را انتخاب کن و پارامترها را تغییر بده.</p><div class="experiment-tabs magnet-tabs" role="tablist"><button class="tab active" data-exp="field">میدان آهن‌ربا</button><button class="tab" data-exp="oersted">اورستد</button><button class="tab" data-exp="faraday">فارادی</button><button class="tab" data-exp="electromagnet">آهن‌ربای الکتریکی</button><button class="tab" data-exp="poles">جذب و دفع قطب‌ها</button></div><div class="control-divider"></div><div id="magnetControls"></div><div class="control-divider"></div><div class="magnet-facts"><b>یادآوری علمی</b><p id="magnetFact">خطوط میدان در بیرون آهن‌ربا از قطب شمال به قطب جنوب رسم می‌شوند.</p></div><div class="magnet-facts magnet-tip"><b>راهنمای آزمایش</b><p id="magnetTip">قطب‌نما را با انگشت بگیر و در اطراف آهن‌ربا حرکت بده.</p></div><button class="reset-btn" id="resetMagnet">بازنشانی آزمایش</button></aside>
 <div class="sim-panel magnet-simulator"><div class="sim-title"><div><h3 id="magnetTitle">میدان آهن‌ربای میله‌ای</h3><p class="muted" id="magnetSubtitle">قطب‌نما را روی صفحه جابه‌جا کن.</p></div><span class="live-pill"><i></i> آزمایش زنده</span></div>
@@ -12,10 +12,56 @@
   <article class="magnet-knowledge-card"><span class="knowledge-number">03</span><div class="knowledge-icon">🧭</div><h3>قطب‌نمای زمین</h3><p>زمین میدان مغناطیسی دارد. قطب شمال‌نمای قطب‌نما تقریباً به سوی شمال جغرافیایی می‌رود؛ این ناحیه از نظر مغناطیسی نزدیک قطب جنوب زمین است.</p></article>
   <article class="magnet-knowledge-card"><span class="knowledge-number">04</span><div class="knowledge-icon">⚙</div><h3>مواد فرومغناطیس</h3><p>آهن، نیکل و کبالت نمونه‌هایی از مواد فرومغناطیس‌اند. همهٔ فلزها مانند آهن جذب آهن‌ربا نمی‌شوند.</p><p><strong>ساخت آهن‌ربا به روش القا:</strong> اگر یک قطعهٔ آهنی (مثلاً میخ) را نزدیک آهن‌ربا ببری یا به آن بچسبانی، خودش آهن‌ربا می‌شود. سرِ نزدیک‌تر، قطب ناهم‌نام پیدا می‌کند. آهن نرم با دور شدن از آهن‌ربا بیشترِ خاصیتش را از دست می‌دهد.</p><p><strong>ساخت آهن‌ربا به روش مالش:</strong> یک سرِ آهن‌ربا را چند بار، همیشه در یک جهت، روی سوزن فولادی بکش و در برگشت آن را از سوزن دور کن. سرِ پایانیِ مالش، قطبی ناهم‌نام با قطبِ مالنده پیدا می‌کند.</p></article>
  </div>
+ 
+<section class="magnet-methods page-wrap" id="magnet-methods">
+  <div class="magnet-knowledge-heading">
+    <span class="eyebrow">MAGNETIZATION METHODS</span>
+    <h2>دو روش ساخت آهن‌ربا</h2>
+    <p>با کنترل هر آزمایش، تغییر قطب‌های یک قطعهٔ فولادی یا آهنی را بررسی کن.</p>
+  </div>
+  <div class="magnet-method-grid">
+    <article class="magnet-method-card">
+      <div class="method-card-head"><span class="method-index">۰۱ / INDUCTION</span><span class="method-icon">↗</span></div>
+      <h3>ساخت آهن‌ربا به روش القا</h3>
+      <p>آهن‌ربا را به میلهٔ آهنی نزدیک کن و اثر آن را بر قطب‌های القایی ببین.</p>
+      <div class="method-stage">
+        <svg id="inductionSvg" viewBox="0 0 560 190" role="img" aria-label="نمایش القای مغناطیسی در میله آهنی">
+          <rect x="74" y="72" width="150" height="48" rx="9" fill="#e76c7c"/><rect x="224" y="72" width="150" height="48" rx="9" fill="#4b8fe0"/>
+          <text x="149" y="103" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">N</text><text x="299" y="103" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">S</text>
+          <path id="inductionField" d="M374 96 Q420 48 465 96" fill="none" stroke="#45d7e8" stroke-width="2" stroke-dasharray="5 5"/>
+          <rect x="420" y="78" width="112" height="36" rx="7" fill="#9aaebc" stroke="#e3f3ff" stroke-width="2"/>
+          <text id="inducedNear" x="430" y="65" text-anchor="middle" fill="#65e5f1" font-size="18" font-weight="bold">N</text>
+          <text id="inducedFar" x="520" y="65" text-anchor="middle" fill="#65e5f1" font-size="18" font-weight="bold">S</text>
+          <text x="475" y="143" text-anchor="middle" fill="currentColor" font-size="13">میلهٔ آهنی</text>
+        </svg>
+      </div>
+      <label class="field-label" for="inductionDistance">فاصله از آهن‌ربا <output id="inductionDistanceOut">نزدیک</output></label>
+      <input id="inductionDistance" type="range" min="0" max="100" value="15">
+      <div class="method-actions"><button class="secondary-btn" id="inductionNear" type="button">نزدیک‌کردن</button><button class="secondary-btn" id="inductionFar" type="button">دورکردن</button></div>
+      <p class="method-result" id="inductionResult" aria-live="polite">در فاصلهٔ کم، میلهٔ آهنی به‌طور موقت قطب‌دار می‌شود؛ سر نزدیک به قطب S آهن‌ربا، قطب N القایی پیدا می‌کند.</p>
+    </article>
+    <article class="magnet-method-card">
+      <div class="method-card-head"><span class="method-index">۰۲ / STROKING</span><span class="method-icon">⇢</span></div>
+      <h3>ساخت آهن‌ربا به روش مالش</h3>
+      <p>حرکت یک قطب آهن‌ربا را در یک جهت روی میلهٔ فولادی دنبال کن.</p>
+      <div class="method-stage">
+        <svg id="strokingSvg" viewBox="0 0 560 190" role="img" aria-label="نمایش روش مالش برای مغناطیسی کردن فولاد">
+          <rect x="75" y="105" width="410" height="28" rx="7" fill="#9aaebc" stroke="#e3f3ff" stroke-width="2"/>
+          <g id="strokingMagnet" transform="translate(95 35)"><rect width="120" height="42" rx="7" fill="#e76c7c"/><text x="60" y="28" text-anchor="middle" fill="#fff" font-size="19" font-weight="bold">N</text></g>
+          <path id="strokingArrow" d="M100 88 H460" stroke="#45d7e8" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+          <text id="strokingLabel" x="280" y="165" text-anchor="middle" fill="currentColor" font-size="13">میلهٔ فولادی هنوز مغناطیس نشده است</text>
+        </svg>
+      </div>
+      <div class="method-actions"><button class="primary-btn" id="runStroking" type="button">اجرای یک‌بار مالش</button><button class="secondary-btn" id="resetStroking" type="button">شروع دوباره</button></div>
+      <div class="stroking-progress"><span id="strokingProgress"></span></div>
+      <p class="method-result" id="strokingResult" aria-live="polite">قطب N آهن‌ربا را در یک جهت روی فولاد بکش و هنگام برگشت، آهن‌ربا را از سطح دور کن. تکرار حرکت در همان جهت، نظم نواحی مغناطیسی را بیشتر می‌کند.</p>
+    </article>
+  </div>
+</section>
  <div class="magnet-history"><div><span class="eyebrow">LANDMARK EXPERIMENTS</span><h3>چهار ایستگاه مهم در تاریخ مغناطیس</h3><p>از انحراف قطب‌نما تا پیوند الکتریسیته و مغناطیس.</p></div><div class="history-track">
   <article><b>۱</b><strong>اورستد · ۱۸۲۰</strong><p>نشان داد جریان الکتریکی می‌تواند میدان مغناطیسی ایجاد کند.</p></article>
   <article><b>۲</b><strong>آمپر · دههٔ ۱۸۲۰</strong><p>نیروهای میان جریان‌های الکتریکی را بررسی کرد.</p></article>
   <article><b>۳</b><strong>فارادی · ۱۸۳۱</strong><p>القای الکترومغناطیسی را کشف کرد.</p></article>
   <article><b>۴</b><strong>ماکسول · دههٔ ۱۸۶۰</strong><p>الکتریسیته و مغناطیس را در چارچوبی یکپارچه صورت‌بندی کرد.</p></article>
  </div></div>
-</section></main><footer class="site-footer page-wrap"><span>iPhysic · آزمایشگاه تعاملی علوم</span><a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a></footer><script src="./reveal.js?v=1" defer></script><script src="./app.js?v=13" defer></script></body></html>
+</section></main><footer class="site-footer page-wrap"><span>iPhysic · آزمایشگاه تعاملی علوم</span><a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a></footer><script src="./reveal.js?v=1" defer></script><script src="./app.js?v=14" defer></script></body></html>

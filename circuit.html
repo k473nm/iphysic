@@ -28,11 +28,11 @@
   <button class="reset-btn" id="resetCircuit">بازنشانی محیط کار</button>
  </aside>
  <div class="sim-panel circuit-editor">
-  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">برای اتصال آسان، ابزار سیم را بزن و سپس دو قطعه را لمس کن.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
-  <div class="editor-toolbar"><button id="runCircuit" class="run-btn">▶ اجرای شبیه‌سازی</button><button id="clearWires" class="mini-tool">پاک‌کردن سیم‌ها</button><span class="zoom-label">نمای آموزشی · مدار DC</span></div>
+  <div class="sim-title"><div><h3>میز ساخت مدار</h3><p class="muted" id="editorHint">سیم‌کشی دستی: از یک ترمینال شروع کن، روی میز نقطهٔ خم بساز و به ترمینال مقصد برس.</p></div><span class="live-pill"><i></i><span id="simulationStatus">آمادهٔ ساخت</span></span></div>
+  <div class="editor-toolbar"><button id="runCircuit" class="run-btn">▶ اجرای شبیه‌سازی</button><button id="clearWires" class="mini-tool">پاک‌کردن سیم‌ها</button><button id="seriesPreset" class="mini-tool">مدار سری نمونه</button><button id="parallelPreset" class="mini-tool">مدار موازی نمونه</button><span class="zoom-label">نمای آموزشی · مدار DC</span></div>
   <div class="circuit-stage editor-stage"><svg id="circuitSvg" viewBox="0 0 760 460" role="application" aria-label="میز تعاملی ساخت مدار"><defs><pattern id="gridDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#6a91aa" opacity=".22"/></pattern><filter id="lampGlow"><feGaussianBlur stdDeviation="9" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="760" height="460" fill="url(#gridDots)"/><g id="circuitWires"></g><g id="currentArrows"></g><g id="circuitParts"></g><g id="wirePreview"></g></svg></div>
-  <div class="editor-hint" id="connectionHint">اتصال آسان: ابزار «اتصال سیم» را انتخاب کن، قطعهٔ اول و سپس قطعهٔ دوم را لمس کن. برای اتصال دقیق‌تر، ترمینال‌ها را هم می‌توانی انتخاب کنی.</div>
-  <div class="readings">
+  <div class="editor-hint" id="connectionHint">برای سیم‌کشی: ابزار «اتصال سیم» را انتخاب کن؛ روی ترمینال شروع بزن، هرجا لازم است روی میز نقطهٔ خم اضافه کن و در پایان روی ترمینال مقصد بزن. برای تغییر مسیر سیم، آن را انتخاب کن و دستگیره‌هایش را بکش.</div>
+  <p class="circuit-law-note">نکتهٔ مهم: ولتاژ منبع و مقاومت را تغییر بده؛ شدت جریان به‌صورت واقعی از قانون اهم محاسبه و روی آمپرسنج نمایش داده می‌شود. در مدار موازی، جریان بین شاخه‌ها تقسیم می‌شود.</p><div class="readings">
    <div class="reading"><span>شدت جریان مدار</span><strong id="ampReading">— <small>A</small></strong></div>
    <div class="reading"><span>ولتاژ منبع</span><strong id="voltReading">۶٫۰۰ <small>V</small></strong></div>
    <div class="reading"><span>مقاومت معادل</span><strong id="ohmReading">— <small>Ω</small></strong></div>

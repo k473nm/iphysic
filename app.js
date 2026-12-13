@@ -161,7 +161,7 @@ if($("#runStroking")){
  let strokes=0;
  const magnet=$("#strokingMagnet"),label=$("#strokingLabel"),progress=$("#strokingProgress"),result=$("#strokingResult");
  function drawStroking(){
-  const x=strokes%2===0?95:345;
+  const x=strokes===0?95:345;
   magnet.setAttribute("transform","translate("+x+" 35)");
   label.textContent=strokes===0?"میلهٔ فولادی هنوز مغناطیس نشده است":strokes<4?"با تکرار مالش در یک جهت، اثر مغناطیسی بیشتر می‌شود":"میلهٔ فولادی خاصیت آهن‌ربایی بیشتری پیدا کرده است";
   progress.style.width=Math.min(100,strokes*20)+"%";

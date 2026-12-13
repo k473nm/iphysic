@@ -12,7 +12,7 @@ const partResistance=p=>p.type==="lamp"?12:p.type==="resistor"?(p.resistance||ci
 function svgElement(tag,attrs,parent){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));parent.appendChild(el);return el}
 function drawCircuit(){
  const g=$("#circuitParts"),w=$("#circuitWires"),ar=$("#currentArrows");g.innerHTML="";w.innerHTML="";ar.innerHTML="";
- circuitState.wires.forEach((wire,i)=>{const a=findTerminal(wire.a),b=findTerminal(wire.b);if(!a||!b)return;const pts=[a,...(wire.points||[]),b];const d=pts.map((p,n)=>(n?"L":"M")+p.x+" "+p.y).join(" ");const path=svgElement("path",{d,class:"wire circuit-wire","data-wire":i,"data-wire-index":i},w);if(circuitState.tool==="delete")path.classList.add("wire-delete");if(circuitState.selectedWire===i){(wire.points||[]).forEach((point,j)=>svgElement("circle",{cx:point.x,cy:point.y,r:9,class:"wire-bend-handle","data-wire-point":j,"data-wire-index":i},w));}});
+ const junctionCounts=new Map();circuitState.wires.forEach((wire,i)=>{const a=findTerminal(wire.a),b=findTerminal(wire.b);if(!a||!b)return;const pts=[a,...(wire.points||[]),b];(wire.points||[]).forEach(point=>{const key=point.x+","+point.y;junctionCounts.set(key,(junctionCounts.get(key)||0)+1)});const d=pts.map((p,n)=>(n?"L":"M")+p.x+" "+p.y).join(" ");const path=svgElement("path",{d,class:"wire circuit-wire","data-wire":i,"data-wire-index":i},w);if(circuitState.tool==="delete")path.classList.add("wire-delete");if(circuitState.selectedWire===i){(wire.points||[]).forEach((point,j)=>svgElement("circle",{cx:point.x,cy:point.y,r:9,class:"wire-bend-handle","data-wire-point":j,"data-wire-index":i},w));}});junctionCounts.forEach((count,key)=>{if(count<2)return;const [x,y]=key.split(",").map(Number);svgElement("circle",{cx:x,cy:y,r:6,class:"wire-junction"},w)});
  circuitState.parts.forEach(p=>{
   const group=svgElement("g",{class:"draggable-part "+(circuitState.selected===p.id?"selected-part":""),"data-part-id":p.id,transform:"translate("+p.x+" "+p.y+")",tabindex:"0",role:"button","aria-label":circuitLabels[p.type]+"؛ برای جابه‌جایی بکش"},g);
   svgElement("rect",{x:-43,y:-42,width:86,height:84,rx:14,class:"part-hit"},group);
@@ -72,14 +72,23 @@ function endDrag(e){if(circuitState.wireDraw&&e){const target=e.target.closest("
 [["voltage","voltage"],["resistance","resistance"],["wireLength","wireResistance"]].forEach(([id,key])=>$("#"+id).addEventListener("input",e=>{circuitState[key]=key==="wireResistance"?Number(e.target.value)/10:Number(e.target.value);if(key==="resistance"){const p=circuitState.parts.find(x=>x.id===circuitState.selected&&x.type==="resistor");if(p)p.resistance=circuitState.resistance}drawCircuit();solveCircuit()}));
 ["currentDirection","electronDirection"].forEach(id=>$("#"+id).addEventListener("change",()=>{drawCircuit()}));
 function loadCircuitPreset(kind){
- const battery={id:1,type:"battery",x:105,y:230,rotation:0};
- const first={id:2,type:"lamp",x:390,y:135,rotation:0};
- const second={id:3,type:"lamp",x:390,y:325,rotation:0};
+ const battery={id:1,type:"battery",x:120,y:230,rotation:kind==="parallel"?90:0};
+ const first={id:2,type:"lamp",x:410,y:135,rotation:0};
+ const second={id:3,type:"lamp",x:410,y:325,rotation:0};
  const a="1:0",b="1:1",c="2:0",d="2:1",e="3:0",f="3:1";
- const wires=kind==="parallel"?[{a:a,b:c,points:[{x:245,y:95}]},{a:a,b:e,points:[{x:245,y:365}]},{a:b,b:d,points:[{x:520,y:95}]},{a:b,b:f,points:[{x:520,y:365}]}]:[{a:a,b:c,points:[{x:245,y:135}]},{a:d,b:e,points:[]},{a:f,b:b,points:[{x:245,y:325}]}];
+ const wires=kind==="parallel"?[
+  {a:a,b:c,points:[{x:250,y:196},{x:250,y:135}]},
+  {a:a,b:e,points:[{x:250,y:196},{x:250,y:325}]},
+  {a:b,b:d,points:[{x:570,y:264},{x:570,y:135}]},
+  {a:b,b:f,points:[{x:570,y:264},{x:570,y:325}]}
+ ]:[
+  {a:a,b:c,points:[{x:245,y:135}]},
+  {a:d,b:e,points:[]},
+  {a:f,b:b,points:[{x:245,y:325}]}
+ ];
  Object.assign(circuitState,{parts:[battery,first,second],wires:wires,nextId:4,selected:null,selectedWire:null,wireDraw:null,running:false,tool:"select"});
  $("#runCircuit").textContent="▶ اجرای شبیه‌سازی";setTool("select");drawCircuit();solveCircuit();
- $("#connectionHint").textContent=kind==="parallel"?"مدار موازی آماده است: هر دو لامپ به دو گره مشترک وصل‌اند؛ جریان بین شاخه‌ها تقسیم می‌شود. حالا قطعات را جابه‌جا کن یا سیم‌ها را تغییر بده.":"مدار سری آماده است: جریان از هر دو لامپ عبور می‌کند. حالا قطعات را جابه‌جا کن یا سیم‌ها را تغییر بده.";
+ $("#connectionHint").textContent=kind==="parallel"?"مدار موازی واقعی آماده است: دو شاخهٔ مستقل بین دو شینهٔ مشترک بسته شده‌اند. هر دو لامپ مستقیماً بین قطب مثبت و منفی باتری قرار دارند؛ جریان بین شاخه‌ها تقسیم می‌شود.":"مدار سری آماده است: جریان از هر دو لامپ عبور می‌کند. حالا قطعات را جابه‌جا کن یا سیم‌ها را تغییر بده.";
 }
 $("#seriesPreset").addEventListener("click",()=>loadCircuitPreset("series"));
 $("#parallelPreset").addEventListener("click",()=>loadCircuitPreset("parallel"));

@@ -1037,3 +1037,17 @@ body.light .wire-bend-handle { fill: #fff; stroke: #315fc2; }
   .circuit-editor .editor-toolbar .zoom-label { grid-column: 1 / -1; }
   .circuit-law-note { font-size: 11px; }
 }
+
+
+/* Visible electrical junctions: shared nodes in branched circuits */
+.wire-junction {
+  fill: #f4fbff;
+  stroke: #43d8e8;
+  stroke-width: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(67,216,232,.55));
+}
+body.light .wire-junction {
+  fill: #ffffff;
+  stroke: #087f91;
+}

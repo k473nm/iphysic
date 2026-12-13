@@ -986,3 +986,54 @@ html.reveal-ready [data-reveal="left"].is-revealed {
     transform: none !important;
   }
 }
+
+
+/* Circuit workbench usability refinements */
+.circuit-editor .editor-toolbar { gap: 9px; }
+.circuit-editor .editor-toolbar .mini-tool { min-height: 40px; padding: 8px 13px; border-radius: 12px; }
+.circuit-law-note {
+  margin: 14px 0 4px;
+  padding: 12px 15px;
+  border: 1px solid rgba(98,229,238,.28);
+  border-radius: 13px;
+  background: rgba(36, 76, 104, .24);
+  color: #d7e8f7;
+  font-size: 12px;
+  line-height: 2;
+}
+.wire-preview {
+  fill: none;
+  stroke: #ffd17a;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 9 7;
+  pointer-events: none;
+}
+.wire-bend-handle {
+  fill: #f8fbff;
+  stroke: #6b8fff;
+  stroke-width: 3;
+  cursor: grab;
+  pointer-events: all;
+}
+.wire-bend-handle:hover { fill: #62e5ee; stroke: #172343; }
+.circuit-wire { pointer-events: stroke; }
+.terminal-hit { cursor: crosshair; }
+.component-symbol { pointer-events: none; }
+.draggable-part { cursor: grab; }
+.draggable-part:active { cursor: grabbing; }
+body.light .circuit-law-note {
+  color: #29445d;
+  background: rgba(220,239,246,.82);
+  border-color: rgba(8,127,145,.24);
+}
+body.light .wire-preview { stroke: #a76b16; }
+body.light .wire-bend-handle { fill: #fff; stroke: #315fc2; }
+
+@media (max-width: 680px) {
+  .circuit-editor .editor-toolbar { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .circuit-editor .editor-toolbar .run-btn,
+  .circuit-editor .editor-toolbar .zoom-label { grid-column: 1 / -1; }
+  .circuit-law-note { font-size: 11px; }
+}

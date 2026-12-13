@@ -141,6 +141,37 @@ let compassDrag=false;$("#magnetSvg").addEventListener("pointerdown",e=>{if(magn
 $("#magnetSvg").addEventListener("pointermove",e=>{if(!compassDrag)return;const s=$("#magnetSvg"),p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(s.getScreenCTM().inverse());magnetState.compass.x=Math.max(45,Math.min(675,q.x));magnetState.compass.y=Math.max(45,Math.min(365,q.y));$("#compassNeedle").setAttribute("transform","translate("+magnetState.compass.x+" "+magnetState.compass.y+")")});
 ["pointerup","pointercancel"].forEach(t=>$("#magnetSvg").addEventListener(t,()=>compassDrag=false));
 }
+
+if($("#inductionDistance")){
+ const distance=$("#inductionDistance"),out=$("#inductionDistanceOut"),near=$("#inductionNear"),far=$("#inductionFar"),result=$("#inductionResult"),nearPole=$("#inducedNear"),farPole=$("#inducedFar"),field=$("#inductionField");
+ function drawInduction(){
+  const d=+distance.value,close=d<45;
+  out.textContent=close?"نزدیک":d<75?"متوسط":"دور";
+  nearPole.textContent=close?"N":"—";farPole.textContent=close?"S":"—";
+  nearPole.setAttribute("opacity",close?"1":".25");farPole.setAttribute("opacity",close?"1":".25");
+  field.setAttribute("opacity",String(Math.max(.08,1-d/110)));
+  result.textContent=close?"در فاصلهٔ کم، میلهٔ آهنی به‌طور موقت قطب‌دار می‌شود؛ سر نزدیک به قطب S آهن‌ربا، قطب N القایی پیدا می‌کند. با دورکردن آهن‌ربا، در آهن نرم این اثر تا حد زیادی از بین می‌رود.":"با افزایش فاصله، اثر میدان ضعیف‌تر می‌شود؛ در فاصلهٔ زیاد، القای قابل‌توجهی در میله دیده نمی‌شود.";
+ }
+ distance.addEventListener("input",drawInduction);
+ near.addEventListener("click",()=>{distance.value=10;drawInduction()});
+ far.addEventListener("click",()=>{distance.value=100;drawInduction()});
+ drawInduction();
+}
+if($("#runStroking")){
+ let strokes=0;
+ const magnet=$("#strokingMagnet"),label=$("#strokingLabel"),progress=$("#strokingProgress"),result=$("#strokingResult");
+ function drawStroking(){
+  const x=strokes%2===0?95:345;
+  magnet.setAttribute("transform","translate("+x+" 35)");
+  label.textContent=strokes===0?"میلهٔ فولادی هنوز مغناطیس نشده است":strokes<4?"با تکرار مالش در یک جهت، اثر مغناطیسی بیشتر می‌شود":"میلهٔ فولادی خاصیت آهن‌ربایی بیشتری پیدا کرده است";
+  progress.style.width=Math.min(100,strokes*20)+"%";
+  result.textContent=strokes===0?"قطب N آهن‌ربا را در یک جهت روی فولاد بکش و هنگام برگشت، آهن‌ربا را از سطح دور کن.":strokes<5?"یک بار مالش انجام شد. برای مدل آموزشی، حرکت را در همان جهت تکرار کن؛ در عمل، میزان مغناطیس‌شدن به جنس فولاد و شرایط آن بستگی دارد.":"در این نمایش، چند بار مالش هم‌جهت انجام شده است. فولاد می‌تواند بخشی از خاصیت مغناطیسی خود را حفظ کند.";
+ }
+ $("#runStroking").addEventListener("click",()=>{strokes=Math.min(5,strokes+1);drawStroking()});
+ $("#resetStroking").addEventListener("click",()=>{strokes=0;drawStroking()});
+ drawStroking();
+}
+
 if($("#opticDrawing")){
 const opticData={
 reflection:["بازتاب نور","زاویهٔ تابش و زاویهٔ بازتاب نسبت به خط عمود بر سطح سنجیده می‌شوند و با یکدیگر برابرند."],

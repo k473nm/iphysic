@@ -1,9 +1,9 @@
-const CACHE = "iphysic-shell-v18";
+const CACHE = "iphysic-shell-v19";
 const FILES = [
   "./",
   "./index.html",
   "./circuit.html",
-  "./magnetism.html",
+  "./magnetism.html?v=2",
   "./optics.html",
   "./mechanics.html",
   "./thermodynamics.html",

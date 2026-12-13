@@ -929,3 +929,60 @@ body.light .footer { border-color: rgba(63,83,139,.16); }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================================
+   Scroll reveal — alternating icon entrance
+   Inspired by the Beheshti school site's reveal motion
+   ========================================================= */
+
+@keyframes icon-reveal-from-right {
+  from { opacity: 0; transform: translateX(42px) scale(.88); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes icon-reveal-from-left {
+  from { opacity: 0; transform: translateX(-42px) scale(.88); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+html.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+html.reveal-ready [data-reveal].is-revealed {
+  animation-duration: .72s;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+html.reveal-ready [data-reveal="right"].is-revealed {
+  animation-name: icon-reveal-from-right;
+}
+html.reveal-ready [data-reveal="left"].is-revealed {
+  animation-name: icon-reveal-from-left;
+}
+
+.lab-card-icon,
+.section-symbol,
+.tool-icon,
+.knowledge-icon {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 680px) {
+  @keyframes icon-reveal-from-right {
+    from { opacity: 0; transform: translateX(24px) scale(.92); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes icon-reveal-from-left {
+    from { opacity: 0; transform: translateX(-24px) scale(.92); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

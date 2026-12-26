@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b1b">
+  <meta name="description" content="آزمایشگاه تعاملی الکتریسیتهٔ ساکن: الکتروسکوپ، باردارشدن با مالش، تماس و القا">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css?v=16">
+  <title>آزمایشگاه الکتریسیتهٔ ساکن | iPhysic</title>
+</head>
+<body class="lab-page">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="./index.html">خانه</a>
+      <a href="./circuit.html">الکتریسیته</a>
+      <a class="active" href="./electrostatics.html">الکتریسیتهٔ ساکن</a>
+      <a href="./magnetism.html?v=2">مغناطیس</a>
+      <a href="./optics.html">نور و اپتیک</a>
+      <a href="./mechanics.html">مکانیک</a>
+      <a href="./thermodynamics.html">گرما</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main class="lab-main physics-lab">
+    <section class="lab-page-intro page-wrap">
+      <a class="back-link" href="./index.html">← بازگشت به آزمایشگاه‌ها</a>
+      <span class="eyebrow">08 / ELECTROSTATICS</span>
+      <h1>آزمایشگاه الکتریسیتهٔ ساکن</h1>
+      <p>الکتروسکوپ را آزمایش کن و ببین اجسام چگونه با مالش، تماس و القا باردار می‌شوند.</p>
+    </section>
+
+    <section class="lab-section page-wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">INTERACTIVE ELECTROSTATICS STUDIO</span>
+          <h2>کارگاه بار الکتریکی</h2>
+          <p>چهار آزمایش برای دیدن بار، میدان و جابه‌جایی الکترون‌ها.</p>
+        </div>
+        <span class="section-symbol">⚛</span>
+      </div>
+
+      <div class="physics-layout">
+        <aside class="control-panel physics-controls">
+          <h3>انتخاب آزمایش</h3>
+          <div class="experiment-tabs physics-tabs">
+            <button class="tab active" data-static="electroscope">الکتروسکوپ</button>
+            <button class="tab" data-static="friction">مالش</button>
+            <button class="tab" data-static="contact">تماس</button>
+            <button class="tab" data-static="induction">القا</button>
+          </div>
+          <div class="control-divider"></div>
+          <div id="staticControls"></div>
+          <div class="physics-actions">
+            <button class="primary-btn" id="staticRun">⚡ تماس با کلاهک</button>
+            <button class="reset-btn" id="staticReset">بازنشانی</button>
+          </div>
+          <div class="physics-note" id="staticNote"></div>
+        </aside>
+
+        <div class="sim-panel physics-stage-panel">
+          <div class="sim-title">
+            <div>
+              <span class="eyebrow">LIVE SIMULATION</span>
+              <h3 id="staticTitle">الکتروسکوپ</h3>
+              <p class="muted" id="staticSubtitle"></p>
+            </div>
+            <span class="live-pill"><i></i> زنده</span>
+          </div>
+          <div class="physics-stage">
+            <svg id="staticSvg" viewBox="0 0 760 420" role="img" aria-label="شبیه‌سازی الکتریسیتهٔ ساکن">
+              <defs>
+                <pattern id="stGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M38 0H0V38" fill="none" stroke="#31516a" stroke-opacity=".35"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="420" fill="url(#stGrid)"/>
+              <g id="staticDrawing"></g>
+            </svg>
+          </div>
+          <div class="readings physics-readings">
+            <div class="reading"><span id="sr1l">بار خالص الکتروسکوپ</span><strong id="sr1">خنثی</strong></div>
+            <div class="reading"><span id="sr2l">واگرایی برگ‌ها</span><strong id="sr2">۰°</strong></div>
+            <div class="reading"><span id="sr3l">وضعیت میله</span><strong id="sr3">دور</strong></div>
+          </div>
+          <div class="explain-box" id="staticExplain"></div>
+        </div>
+      </div>
+
+      <section class="physics-concepts">
+        <span class="eyebrow">LEARN BY EXPERIMENT</span>
+        <h2>مفاهیم کلیدی</h2>
+        <div class="concept-grid">
+          <article><b>بار الکتریکی</b><p>بارهای هم‌نام یکدیگر را می‌رانند و بارهای ناهم‌نام هم را می‌ربایند.</p></article>
+          <article><b>مالش</b><p>مالش دو جسم، الکترون‌ها را جابه‌جا می‌کند و دو جسم با بار مساوی و مخالف می‌سازد.</p></article>
+          <article><b>تماس</b><p>در تماس با جسم باردار، جسم خنثی هم‌نام با آن باردار می‌شود.</p></article>
+          <article><b>القا</b><p>بدون تماس، نزدیک‌کردن جسم باردار و اتصال زمین، جسم را با بار مخالف باردار می‌کند.</p></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <span>iPhysic · آزمایشگاه تعاملی علوم</span>
+    <a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a>
+  </footer>
+
+  <script src="./reveal.js?v=1" defer></script>
+  <script src="./physics-labs.js?v=2" defer></script>
+  <script src="./labs-new.js?v=1" defer></script>
+  <script src="./teacher-mode.js?v=1" defer></script>
+</body>
+</html>

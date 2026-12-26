@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b1b">
+  <meta name="description" content="آزمایشگاه تعاملی فنر: قانون هوک، نوسان فنر و وزنه و ترکیب سری و موازی فنرها">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css?v=16">
+  <title>آزمایشگاه فنر | iPhysic</title>
+</head>
+<body class="lab-page">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="./index.html">خانه</a>
+      <a href="./circuit.html">الکتریسیته</a>
+      <a href="./magnetism.html?v=2">مغناطیس</a>
+      <a href="./optics.html">نور و اپتیک</a>
+      <a class="active" href="./mechanics.html">مکانیک</a>
+      <a href="./springs.html">فنر</a>
+      <a href="./thermodynamics.html">گرما</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main class="lab-main physics-lab">
+    <section class="lab-page-intro page-wrap">
+      <a class="back-link" href="./index.html">← بازگشت به آزمایشگاه‌ها</a>
+      <span class="eyebrow">09 / SPRINGS &amp; ELASTICITY</span>
+      <h1>آزمایشگاه فنر</h1>
+      <p>قانون هوک را آزمایش کن؛ نوسان فنر را ببین و فنرهای سری و موازی را مقایسه کن.</p>
+    </section>
+
+    <section class="lab-section page-wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">INTERACTIVE SPRING STUDIO</span>
+          <h2>کارگاه فنر</h2>
+          <p>جرم، ثابت فنر و دامنه را تغییر بده و دورهٔ تناوب را کشف کن.</p>
+        </div>
+        <span class="section-symbol">〰</span>
+      </div>
+
+      <div class="physics-layout">
+        <aside class="control-panel physics-controls">
+          <h3>انتخاب آزمایش</h3>
+          <div class="experiment-tabs physics-tabs">
+            <button class="tab active" data-spring="oscillation">نوسان فنر</button>
+            <button class="tab" data-spring="combo">ترکیب فنرها</button>
+          </div>
+          <div class="control-divider"></div>
+          <div id="springControls"></div>
+          <div class="physics-actions">
+            <button class="primary-btn" id="springRun">▶ اجرای نوسان</button>
+            <button class="reset-btn" id="springReset">بازنشانی</button>
+          </div>
+          <div class="physics-note" id="springNote">قانون هوک: نیروی فنر با جابه‌جایی از وضعیت تعادل متناسب و مخالف است.</div>
+        </aside>
+
+        <div class="sim-panel physics-stage-panel">
+          <div class="sim-title">
+            <div>
+              <span class="eyebrow">LIVE SIMULATION</span>
+              <h3 id="springTitle">نوسان فنر و وزنه</h3>
+              <p class="muted" id="springSubtitle"></p>
+            </div>
+            <span class="live-pill"><i></i> زنده</span>
+          </div>
+          <div class="physics-stage">
+            <svg id="springSvg" viewBox="0 0 760 420" role="img" aria-label="شبیه‌سازی فنر">
+              <defs>
+                <pattern id="springGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M38 0H0V38" fill="none" stroke="#31516a" stroke-opacity=".35"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="420" fill="url(#springGrid)"/>
+              <g id="springDrawing"></g>
+            </svg>
+          </div>
+          <div class="readings physics-readings">
+            <div class="reading"><span id="sp1l">دورهٔ تناوب T</span><strong id="sp1">۰ s</strong></div>
+            <div class="reading"><span id="sp2l">فرکانس f</span><strong id="sp2">۰ Hz</strong></div>
+            <div class="reading"><span id="sp3l">کشش فعلی فنر</span><strong id="sp3">۰ m</strong></div>
+          </div>
+          <div class="explain-box" id="springExplain"></div>
+        </div>
+      </div>
+
+      <section class="physics-concepts">
+        <span class="eyebrow">LEARN BY EXPERIMENT</span>
+        <h2>مفاهیم کلیدی</h2>
+        <div class="concept-grid">
+          <article><b>قانون هوک</b><p>نیروی فنر با جابه‌جایی از وضعیت تعادل متناسب است: F = −kx.</p></article>
+          <article><b>دورهٔ تناوب</b><p>زمان یک نوسان کامل: T = ۲π√(m/k). به جرم و ثابت فنر بستگی دارد، نه به دامنه.</p></article>
+          <article><b>اتصال سری</b><p>فنرها پشت سر هم بسته می‌شوند و ثابت معادل کمتر از هر یک می‌شود.</p></article>
+          <article><b>اتصال موازی</b><p>فنرها کنار هم بسته می‌شوند و ثابت معادل برابر مجموع آن‌هاست.</p></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <span>iPhysic · آزمایشگاه تعاملی علوم</span>
+    <a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a>
+  </footer>
+
+  <script src="./reveal.js?v=1" defer></script>
+  <script src="./physics-labs.js?v=2" defer></script>
+  <script src="./labs-new.js?v=1" defer></script>
+  <script src="./teacher-mode.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b1b">
+  <meta name="description" content="آزمایشگاه تعاملی خسوف و کسوف: خورشیدگرفتگی و ماه‌گرفتگی را با حرکت ماه در مدارش ببین">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css?v=16">
+  <title>آزمایشگاه خسوف و کسوف | iPhysic</title>
+</head>
+<body class="lab-page">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="./index.html">خانه</a>
+      <a href="./solar.html">منظومهٔ شمسی</a>
+      <a class="active" href="./eclipse.html">خسوف و کسوف</a>
+      <a href="./optics.html">نور و اپتیک</a>
+      <a href="./magnetism.html?v=2">مغناطیس</a>
+      <a href="./circuit.html">الکتریسیته</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main class="lab-main physics-lab">
+    <section class="lab-page-intro page-wrap">
+      <a class="back-link" href="./index.html">← بازگشت به آزمایشگاه‌ها</a>
+      <span class="eyebrow">11 / ECLIPSES</span>
+      <h1>آزمایشگاه خسوف و کسوف</h1>
+      <p>ماه را در مدارش حرکت بده و ببین چه وقت سایهٔ ماه روی زمین می‌افتد یا ماه در سایهٔ زمین قرار می‌گیرد.</p>
+    </section>
+
+    <section class="lab-section page-wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">INTERACTIVE ECLIPSE STUDIO</span>
+          <h2>کارگاه گرفت</h2>
+          <p>خورشید، زمین و ماه را بچین و نوع گرفت را تشخیص بده.</p>
+        </div>
+        <span class="section-symbol">◐</span>
+      </div>
+
+      <div class="physics-layout">
+        <aside class="control-panel physics-controls">
+          <h3>انتخاب آزمایش</h3>
+          <div class="experiment-tabs physics-tabs">
+            <button class="tab active" data-eclipse="solar">خورشیدگرفتگی</button>
+            <button class="tab" data-eclipse="lunar">ماه‌گرفتگی</button>
+          </div>
+          <div class="control-divider"></div>
+          <div id="eclipseControls"></div>
+          <div class="physics-actions">
+            <button class="primary-btn" id="eclipseRun">▶ گردش ماه</button>
+            <button class="reset-btn" id="eclipseReset">بازنشانی</button>
+          </div>
+          <div class="physics-note" id="eclipseNote">اندازه‌ها و فاصله‌ها به مقیاس واقعی نیستند.</div>
+        </aside>
+
+        <div class="sim-panel physics-stage-panel">
+          <div class="sim-title">
+            <div>
+              <span class="eyebrow">LIVE SIMULATION</span>
+              <h3 id="eclipseTitle">خورشیدگرفتگی (کسوف)</h3>
+              <p class="muted" id="eclipseSubtitle"></p>
+            </div>
+            <span class="live-pill"><i></i> زنده</span>
+          </div>
+          <div class="physics-stage">
+            <svg id="eclipseSvg" viewBox="0 0 760 420" role="img" aria-label="شبیه‌سازی خسوف و کسوف">
+              <defs>
+                <pattern id="eclGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M38 0H0V38" fill="none" stroke="#31516a" stroke-opacity=".3"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="420" fill="url(#eclGrid)"/>
+              <g id="eclipseDrawing"></g>
+            </svg>
+          </div>
+          <div class="readings physics-readings">
+            <div class="reading"><span id="ec1l">موقعیت ماه</span><strong id="ec1">ماه نو</strong></div>
+            <div class="reading"><span id="ec2l">وضعیت گرفت</span><strong id="ec2">بدون گرفت</strong></div>
+            <div class="reading"><span id="ec3l">فاصله از هم‌ترازی</span><strong id="ec3">۰°</strong></div>
+          </div>
+          <div class="explain-box" id="eclipseExplain"></div>
+        </div>
+      </div>
+
+      <section class="physics-concepts">
+        <span class="eyebrow">LEARN BY EXPERIMENT</span>
+        <h2>مفاهیم کلیدی</h2>
+        <div class="concept-grid">
+          <article><b>کسوف (خورشیدگرفتگی)</b><p>ماه میان خورشید و زمین قرار می‌گیرد و سایه‌اش روی زمین می‌افتد؛ فقط در ماه نو.</p></article>
+          <article><b>خسوف (ماه‌گرفتگی)</b><p>زمین میان خورشید و ماه قرار می‌گیرد و ماه وارد سایهٔ زمین می‌شود؛ فقط در ماه کامل.</p></article>
+          <article><b>سایه و نیم‌سایه</b><p>در سایهٔ کامل نور خورشید کاملاً قطع می‌شود؛ در نیم‌سایه بخشی از نور می‌رسد.</p></article>
+          <article><b>چرا هر ماه گرفت نداریم؟</b><p>مدار ماه حدود ۵ درجه با صفحهٔ مدار زمین کج است؛ پس ماه معمولاً بالا یا پایین خط هم‌ترازی می‌گذرد.</p></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <span>iPhysic · آزمایشگاه تعاملی علوم</span>
+    <a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a>
+  </footer>
+
+  <script src="./reveal.js?v=1" defer></script>
+  <script src="./physics-labs.js?v=2" defer></script>
+  <script src="./labs-new.js?v=1" defer></script>
+  <script src="./teacher-mode.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b1b">
+  <meta name="description" content="آزمایشگاه تعاملی امواج: موج عرضی، موج طولی و تداخل دو موج">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/images/atom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css?v=16">
+  <title>آزمایشگاه امواج | iPhysic</title>
+</head>
+<body class="lab-page">
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="صفحهٔ اصلی"><img src="./assets/images/atom.svg" alt=""><span>iPhysic</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="./index.html">خانه</a>
+      <a href="./optics.html">نور و اپتیک</a>
+      <a class="active" href="./waves.html">امواج</a>
+      <a href="./mechanics.html">مکانیک</a>
+      <a href="./springs.html">فنر</a>
+      <a href="./thermodynamics.html">گرما</a>
+      <a href="./circuit.html">الکتریسیته</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر پوسته">☼</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="منو">☰</button>
+    </div>
+  </header>
+
+  <main class="lab-main physics-lab">
+    <section class="lab-page-intro page-wrap">
+      <a class="back-link" href="./index.html">← بازگشت به آزمایشگاه‌ها</a>
+      <span class="eyebrow">10 / WAVES</span>
+      <h1>آزمایشگاه امواج</h1>
+      <p>موج عرضی و طولی را بساز، رابطهٔ v = λf را بررسی کن و تداخل دو موج را ببین.</p>
+    </section>
+
+    <section class="lab-section page-wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">INTERACTIVE WAVE STUDIO</span>
+          <h2>کارگاه امواج</h2>
+          <p>فرکانس، دامنه، سرعت و اختلاف فاز را تغییر بده و نتیجه را زنده ببین.</p>
+        </div>
+        <span class="section-symbol">∿</span>
+      </div>
+
+      <div class="physics-layout">
+        <aside class="control-panel physics-controls">
+          <h3>انتخاب آزمایش</h3>
+          <div class="experiment-tabs physics-tabs">
+            <button class="tab active" data-wave="transverse">موج عرضی</button>
+            <button class="tab" data-wave="longitudinal">موج طولی</button>
+            <button class="tab" data-wave="interference">تداخل</button>
+          </div>
+          <div class="control-divider"></div>
+          <div id="waveControls"></div>
+          <div class="physics-actions">
+            <button class="primary-btn" id="waveRun">Ⅱ توقف</button>
+            <button class="reset-btn" id="waveReset">بازنشانی</button>
+          </div>
+          <div class="physics-note" id="waveNote">سرعت موج ویژگی محیط است؛ با تغییر فرکانس، طول موج تغییر می‌کند.</div>
+        </aside>
+
+        <div class="sim-panel physics-stage-panel">
+          <div class="sim-title">
+            <div>
+              <span class="eyebrow">LIVE SIMULATION</span>
+              <h3 id="waveTitle">موج عرضی روی طناب</h3>
+              <p class="muted" id="waveSubtitle"></p>
+            </div>
+            <span class="live-pill"><i></i> زنده</span>
+          </div>
+          <div class="physics-stage">
+            <svg id="waveSvg" viewBox="0 0 760 420" role="img" aria-label="شبیه‌سازی موج">
+              <defs>
+                <pattern id="waveGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+                  <path d="M38 0H0V38" fill="none" stroke="#31516a" stroke-opacity=".3"/>
+                </pattern>
+              </defs>
+              <rect width="760" height="420" fill="url(#waveGrid)"/>
+              <g id="waveDrawing"></g>
+            </svg>
+          </div>
+          <div class="readings physics-readings">
+            <div class="reading"><span id="wv1l">طول موج λ</span><strong id="wv1">۰ m</strong></div>
+            <div class="reading"><span id="wv2l">دورهٔ تناوب T</span><strong id="wv2">۰ s</strong></div>
+            <div class="reading"><span id="wv3l">سرعت موج v</span><strong id="wv3">۰ m/s</strong></div>
+          </div>
+          <div class="explain-box" id="waveExplain"></div>
+        </div>
+      </div>
+
+      <section class="physics-concepts">
+        <span class="eyebrow">LEARN BY EXPERIMENT</span>
+        <h2>مفاهیم کلیدی</h2>
+        <div class="concept-grid">
+          <article><b>موج عرضی</b><p>ذرات محیط عمود بر جهت انتشار موج نوسان می‌کنند؛ مانند موج روی طناب.</p></article>
+          <article><b>موج طولی</b><p>ذرات در راستای انتشار موج نوسان می‌کنند و تراکم و انبساط می‌سازند؛ مانند صوت.</p></article>
+          <article><b>رابطهٔ موج</b><p>سرعت موج برابر حاصل‌ضرب طول موج در فرکانس است: v = λf.</p></article>
+          <article><b>تداخل</b><p>برهم‌نهی دو موج می‌تواند دامنه را بیشتر (سازنده) یا کمتر (مخرب) کند.</p></article>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer page-wrap">
+    <span>iPhysic · آزمایشگاه تعاملی علوم</span>
+    <a href="./index.html">بازگشت به صفحهٔ اصلی ↑</a>
+  </footer>
+
+  <script src="./reveal.js?v=1" defer></script>
+  <script src="./physics-labs.js?v=2" defer></script>
+  <script src="./labs-new.js?v=1" defer></script>
+  <script src="./teacher-mode.js?v=1" defer></script>
+</body>
+</html>

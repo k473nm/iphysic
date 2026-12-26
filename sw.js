@@ -1,4 +1,4 @@
-const CACHE = "iphysic-shell-v23";
+const CACHE = "iphysic-shell-v24";
 const FILES = [
   "./",
   "./index.html",
@@ -20,6 +20,7 @@ const FILES = [
   "./teacher-mode.js?v=1",
   "./reveal.js?v=1",
   "./app.css?v=16",
+  "./labs.css?v=1",
   "./app.js?v=14",
   "./manifest.webmanifest",
   "./assets/images/atom.svg"

@@ -1,0 +1,48 @@
+/* iPhysic — styles for new labs (electrostatics, springs, waves, eclipses) and teacher mode */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.chip-btn{flex:1 1 auto;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--muted);font-size:12px;cursor:pointer;line-height:1.6}
+.chip-btn.active,.chip-btn:hover,.chip-btn:focus-visible{border-color:var(--cyan);color:var(--cyan);background:#12384b}
+.wide-btn{width:100%;justify-content:center;margin:8px 0 4px;cursor:pointer}
+.muted{color:var(--muted);font-size:12px;margin:4px 0 0;line-height:1.9}
+body.light .chip-btn{background:rgba(234,239,252,.86);color:#243452}
+body.light .chip-btn.active,body.light .chip-btn:hover{background:#dce8fb;color:#087f91}
+
+/* New lab cards */
+.static-card .lab-card-icon{color:#ffcf6b}
+.spring-card .lab-card-icon{color:#7be9c8}
+.wave-card .lab-card-icon{color:#6ec6ff}
+.eclipse-card .lab-card-icon{color:#ffb86b}
+
+/* Compact navigation on medium screens so 7 links never overflow */
+@media(max-width:1000px){
+  .menu-btn{display:block}
+  .main-nav{display:none}
+  .main-nav.nav-open{display:flex;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;gap:0;padding:10px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow);z-index:30}
+  .main-nav.nav-open a{padding:10px}
+}
+@media(max-width:680px){.main-nav.nav-open{top:64px}}
+
+/* Teacher mode */
+.teacher-toggle{position:relative;font-size:19px;line-height:1}
+.teacher-toggle.active{border-color:var(--cyan);box-shadow:0 0 0 3px #39d5e82e}
+.teacher-fab{position:fixed;top:14px;left:14px;z-index:60;background:var(--panel);box-shadow:var(--shadow)}
+.teacher-panel{position:fixed;z-index:70;top:92px;left:16px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 112px);display:flex;flex-direction:column;background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:20px;box-shadow:0 24px 70px #02091688;overflow:hidden;color:var(--text)}
+.teacher-panel[hidden]{display:none}
+.teacher-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.teacher-head h3{margin:6px 0 0;font-size:17px;line-height:1.7}
+.teacher-close{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.teacher-close:hover{border-color:var(--cyan);color:var(--cyan)}
+.teacher-body{padding:14px 18px 18px;overflow-y:auto;font-size:12px;line-height:2}
+.teacher-body section{margin-bottom:16px}
+.teacher-body h4{margin:0 0 7px;color:var(--cyan);font-size:13px}
+.teacher-body ul,.teacher-body ol{margin:0;padding-inline-start:18px;color:var(--muted)}
+.teacher-body li{margin-bottom:4px}
+.teacher-body details{border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin-bottom:7px;background:#0d203866}
+.teacher-body summary{cursor:pointer;font-weight:700;color:var(--text)}
+.teacher-body details p{margin:7px 0 0;color:var(--muted)}
+.teacher-tip{padding:11px 13px;border-radius:12px;background:#39d5e812;border-right:2px solid var(--cyan)}
+.teacher-tip b{color:var(--cyan);font-size:12px}
+.teacher-tip p{margin:4px 0 0;color:var(--muted)}
+body.light .teacher-panel{background:linear-gradient(145deg,#fff,#eef4fc);box-shadow:0 24px 60px #29496733}
+body.light .teacher-body details{background:#edf5fb}
+@media(max-width:680px){.teacher-panel{top:auto;bottom:12px;left:12px;right:12px;width:auto;max-height:68vh;border-left:1px solid var(--line);border-top:3px solid var(--cyan)}}
